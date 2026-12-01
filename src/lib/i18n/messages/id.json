@@ -1,0 +1,711 @@
+{
+  "app": {
+    "name": "SEMTECH ACADEMY",
+    "tagline": "Belajar. Simulasikan. Diagnosis. Rekayasa.",
+    "skipToContent": "Langsung ke konten utama"
+  },
+  "nav": {
+    "label": "Navigasi utama",
+    "more": "Lainnya",
+    "close": "Tutup menu",
+    "open": "Buka menu",
+    "soon": "Segera",
+    "soonHint": "Bagian ini masih dalam pengembangan.",
+    "items": {
+      "dashboard": "Dashboard",
+      "tracks": "Jalur Belajar",
+      "simulations": "Lab Simulasi",
+      "tutor": "Tutor AI",
+      "assessments": "Asesmen",
+      "projects": "Proyek",
+      "resources": "Sumber Belajar",
+      "notebook": "Catatan",
+      "schedule": "Jadwal"
+    }
+  },
+  "header": {
+    "language": "Bahasa",
+    "languageNames": {
+      "en": "English",
+      "id": "Bahasa Indonesia"
+    },
+    "switchToLight": "Beralih ke mode terang",
+    "switchToDark": "Beralih ke mode gelap",
+    "demoMode": "Demo",
+    "demoModeHint": "Sinkronisasi cloud belum dikonfigurasi. Data hanya tersimpan di perangkat ini."
+  },
+  "network": {
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "units": {
+    "hour": "jam",
+    "minute": "menit"
+  },
+  "schedule": {
+    "days": {
+      "mon": "Sen",
+      "tue": "Sel",
+      "wed": "Rab",
+      "thu": "Kam",
+      "fri": "Jum",
+      "sat": "Sab",
+      "sun": "Min"
+    },
+    "focus": {
+      "theory": "Teori",
+      "electricalMechanical": "Listrik / mekanik",
+      "coreSubject": "Materi inti",
+      "simulation": "Simulasi",
+      "review": "Ulasan",
+      "deepStudy": "Belajar mendalam",
+      "project": "Pengerjaan proyek"
+    }
+  },
+  "dashboard": {
+    "title": "Pusat kendali",
+    "subtitle": "Ringkasan akademi teknik Anda.",
+    "today": "Hari ini",
+    "overall": {
+      "title": "Progres keseluruhan",
+      "emptyTitle": "Belum ada progres tercatat",
+      "emptyBody": "Buka pelajaran pertama Anda. Progres dicatat selama Anda membaca dan saat Anda menandai pelajaran selesai.",
+      "loadFailed": "Progres tersimpan Anda belum dapat dimuat dari cloud saat ini. Semua yang Anda lakukan tetap disimpan dan disinkronkan saat koneksi kembali.",
+      "recommendedStart": "Rekomendasi awal",
+      "start": "Mulai",
+      "continue": "Lanjutkan",
+      "overallLabel": "Progres kurikulum keseluruhan",
+      "lessons": "Pelajaran",
+      "lessonsDetail": "selesai",
+      "modules": "Modul",
+      "modulesDetail": "selesai",
+      "started": "Dimulai",
+      "startedDetail": "pelajaran dibuka",
+      "currentLesson": "Pelajaran saat ini · {percent}%",
+      "nextLesson": "Pelajaran berikutnya",
+      "allDone": "Semua pelajaran yang tersedia sudah selesai. Pelajaran baru akan muncul di sini.",
+      "signInTitle": "Masuk untuk melihat progres Anda",
+      "signInBody": "Progres disimpan di akun Anda agar mengikuti Anda di laptop maupun ponsel.",
+      "signIn": "Masuk"
+    },
+    "weekly": {
+      "title": "Minggu ini",
+      "target": "Target mingguan",
+      "noSessions": "Belum ada sesi belajar yang dicatat minggu ini.",
+      "missedDays": "Terlewat satu hari? Rencana tetap berjalan. Tidak ada yang hilang."
+    },
+    "system": {
+      "title": "Status sistem",
+      "cloud": {
+        "label": "Sinkronisasi cloud (Supabase)",
+        "notConfigured": "Belum dikonfigurasi",
+        "notConfiguredHint": "Kunci Supabase belum diatur, jadi akademi berjalan dalam mode demo dan data hanya disimpan di perangkat ini.",
+        "reachable": "Terhubung",
+        "reachableHint": "Terhubung ke {host}.",
+        "unreachable": "Tidak terjangkau",
+        "unreachableHint": "{host} tidak merespons. Penyimpanan ke cloud dijeda sampai tersambung kembali."
+      },
+      "ai": {
+        "label": "Tutor AI (Ollama lokal)",
+        "online": "Online",
+        "models": "{count, plural, other {# model terpasang}}",
+        "noModels": "Tidak ada model",
+        "noModelsHint": "Ollama berjalan tetapi belum ada model. Pasang satu model di laptop, lalu muat ulang.",
+        "offline": "Offline",
+        "offlineHint": "Ollama tidak merespons di laptop. Bagian lain akademi tetap berfungsi.",
+        "misconfigured": "Konfigurasi salah",
+        "misconfiguredHint": "OLLAMA_BASE_URL harus mengarah ke laptop ini (127.0.0.1). Tutor tetap nonaktif sampai diperbaiki."
+      },
+      "device": {
+        "label": "Perangkat ini",
+        "onlineHint": "Terhubung ke jaringan.",
+        "offlineHint": "Anda sedang offline. Penyimpanan cloud dan tutor AI dijeda."
+      }
+    },
+    "curriculum": {
+      "title": "Peta kurikulum",
+      "summary": "{tracks} jalur · {topics} topik",
+      "topics": "{count} topik"
+    },
+    "projects": {
+      "title": "Proyek",
+      "notStarted": "Belum dimulai"
+    },
+    "quizzes": {
+      "title": "Performa kuis",
+      "emptyTitle": "Belum ada percobaan kuis",
+      "emptyBody": "Skor akan muncul setelah pemeriksaan pemahaman pertama Anda.",
+      "signedOutBody": "Masuk untuk mencatat skor kuis Anda.",
+      "passed": "Lulus",
+      "averageBest": "Rata-rata terbaik",
+      "viewAll": "Lihat semua asesmen"
+    },
+    "notes": {
+      "title": "Catatan terbaru",
+      "emptyTitle": "Belum ada catatan",
+      "emptyBody": "Catatan yang Anda tulis saat belajar akan tampil di sini."
+    }
+  },
+  "auth": {
+    "signInTitle": "Masuk",
+    "signInSubtitle": "Progres, catatan, dan riwayat tutor Anda disimpan di akun Anda.",
+    "signUpTitle": "Buat akun",
+    "signUpSubtitle": "Satu akun menjaga pembelajaran Anda tetap sinkron di laptop dan ponsel.",
+    "email": "Email",
+    "password": "Kata sandi",
+    "passwordHint": "Minimal 8 karakter",
+    "displayName": "Nama tampilan",
+    "optional": "Opsional",
+    "signIn": "Masuk",
+    "signUp": "Buat akun",
+    "working": "Mohon tunggu…",
+    "noAccount": "Belum punya akun?",
+    "haveAccount": "Sudah punya akun?",
+    "confirmEmailTitle": "Periksa email Anda",
+    "confirmEmailBody": "Kami telah mengirim tautan konfirmasi ke {email}. Buka tautan itu di perangkat ini untuk menyelesaikan pembuatan akun.",
+    "goToSignIn": "Ke halaman masuk",
+    "demoTitle": "Akun belum disiapkan",
+    "demoBody": "Sinkronisasi cloud (Supabase) belum dikonfigurasi di server ini, jadi fitur masuk tidak tersedia. Akademi tetap berfungsi dalam mode demo dan menyimpan progres di perangkat ini.",
+    "continueDemo": "Lanjutkan dalam mode demo",
+    "linkError": "Tautan tidak valid atau sudah kedaluwarsa. Silakan masuk, atau minta tautan baru.",
+    "signOut": "Keluar",
+    "errors": {
+      "invalidInput": "Masukkan alamat email dan kata sandi yang valid.",
+      "invalidCredentials": "Email atau kata sandi salah.",
+      "emailNotConfirmed": "Konfirmasi alamat email Anda terlebih dahulu melalui tautan yang kami kirim.",
+      "userExists": "Akun dengan email ini sudah ada. Coba masuk.",
+      "weakPassword": "Pilih kata sandi yang lebih kuat (minimal 8 karakter).",
+      "rateLimited": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
+      "unavailable": "Layanan akun tidak merespons. Periksa koneksi Anda lalu coba lagi.",
+      "notConfigured": "Akun belum dikonfigurasi di server ini."
+    }
+  },
+  "progress": {
+    "save": {
+      "signIn": "Masuk",
+      "signInSuffix": "untuk menyimpan progres Anda.",
+      "deviceHint": "Progres disimpan di perangkat ini (mode demo).",
+      "cloudHint": "Progres tersimpan ke akun Anda selama membaca.",
+      "retry": "Coba lagi sekarang",
+      "states": {
+        "idle": "Diam",
+        "saving": "Menyimpan",
+        "saved-cloud": "Tersimpan di cloud",
+        "saved-device": "Tersimpan di perangkat",
+        "pending": "Belum tersinkron",
+        "not-seeded": "Belum tersinkron",
+        "device-error": "Tidak tersimpan"
+      },
+      "hints": {
+        "idle": "Belum ada perubahan.",
+        "saving": "Mengirim ke akun Anda…",
+        "saved-cloud": "Supabase telah mengonfirmasi penyimpanan.",
+        "saved-device": "Hanya tersimpan di browser ini.",
+        "pending": "Disimpan di perangkat ini; akan dicoba ulang otomatis saat koneksi kembali.",
+        "not-seeded": "Database cloud belum berisi pelajaran (jalankan seed). Disimpan di perangkat ini.",
+        "device-error": "Browser ini menolak menyimpan data (mode privat atau penyimpanan diblokir)."
+      }
+    },
+    "status": {
+      "not_started": "Belum dimulai",
+      "in_progress": "Sedang berjalan",
+      "completed": "Selesai"
+    }
+  },
+  "tracks": {
+    "title": "Jalur belajar",
+    "subtitle": "Delapan jalur dari dasar-dasar teknik hingga persiapan karier.",
+    "lessonCount": "{count, plural, =0 {Belum ada pelajaran} other {# pelajaran}}",
+    "upcomingCount": "{count, plural, =0 {semua topik tercakup} other {# topik akan datang}}",
+    "trackProgress": "Progres {track}",
+    "completedOf": "{completed}/{total} selesai",
+    "allTracks": "Semua jalur",
+    "noLessonsTitle": "Pelajaran untuk jalur ini sedang ditulis",
+    "noLessonsBody": "Silabus di bawah menunjukkan cakupan jalur ini. Pelajaran akan muncul di sini segera setelah selesai.",
+    "moduleProgress": "Progres {module}",
+    "minutes": "{count} menit",
+    "upcomingTitle": "Topik yang akan datang",
+    "upcomingBody": "Ada di silabus; pelajarannya belum ditulis."
+  },
+  "lesson": {
+    "sections": {
+      "introduction": "Pendahuluan",
+      "objectives": "Tujuan pembelajaran",
+      "explanation": "Penjelasan",
+      "terminology": "Istilah teknis",
+      "equations": "Persamaan",
+      "examples": "Contoh soal",
+      "applications": "Pada peralatan semikonduktor",
+      "mistakes": "Kesalahan umum",
+      "exercises": "Latihan",
+      "check": "Cek pemahaman",
+      "summary": "Ringkasan",
+      "references": "Referensi"
+    },
+    "objectivesLead": "Di akhir pelajaran ini Anda akan mampu:",
+    "callouts": {
+      "analogy": "Analogi",
+      "note": "Catatan",
+      "safety": "Keselamatan"
+    },
+    "figure": "Gambar",
+    "variables": "Variabel",
+    "symbol": "Simbol",
+    "quantity": "Besaran",
+    "unit": "Satuan",
+    "exampleLabel": "Contoh {n}",
+    "answer": "Jawaban",
+    "mistake": "Kesalahan",
+    "instead": "Seharusnya",
+    "exerciseLabel": "Latihan {n}",
+    "showHint": "Tampilkan petunjuk",
+    "showSolution": "Tampilkan penyelesaian",
+    "referencesNote": "Sumber asli untuk belajar lebih lanjut. Setiap tautan diperiksa pada tanggal yang tertera.",
+    "verifiedOn": "Tautan diperiksa {date}",
+    "check": {
+      "intro": "Jawab semua pertanyaan, lalu kirim. Jawaban Anda dinilai di server; lulus jika {passing}%.",
+      "previousBest": "Skor terbaik Anda sejauh ini: {score}%.",
+      "correct": "Benar",
+      "incorrect": "Belum tepat",
+      "checkAnswers": "Kirim jawaban",
+      "checking": "Menilai…",
+      "tryAgain": "Coba lagi",
+      "score": "Skor: {score}%",
+      "passed": "Lulus",
+      "notPassed": "Belum lulus",
+      "signIn": "Masuk",
+      "saveStatus": {
+        "saved-cloud": "Tercatat di akun Anda.",
+        "saved-device": "Tercatat di perangkat ini (mode demo).",
+        "not-saved-signed-out": "Tidak tercatat: Anda belum masuk.",
+        "not-saved-error": "Sudah dinilai, tetapi tidak tercatat: cloud tidak merespons. Coba lagi nanti.",
+        "device-error": "Sudah dinilai, tetapi browser ini menolak menyimpan hasilnya."
+      },
+      "errors": {
+        "invalid": "Jawaban tersebut tidak dapat diperiksa. Muat ulang halaman lalu coba lagi.",
+        "rate-limited": "Terlalu banyak percobaan dalam waktu singkat. Tunggu beberapa menit, lalu coba lagi.",
+        "network": "Tidak dapat menghubungi server. Periksa koneksi Anda lalu coba lagi."
+      }
+    },
+    "progressLabel": "Progres pelajaran",
+    "completed": "Selesai",
+    "resume": "Lanjutkan dari terakhir dibaca",
+    "markComplete": "Tandai pelajaran selesai",
+    "breadcrumb": "Navigasi jejak",
+    "tracks": "Jalur",
+    "difficulty": {
+      "beginner": "Pemula",
+      "intermediate": "Menengah",
+      "advanced": "Lanjutan"
+    },
+    "minutes": "{count} menit",
+    "contents": "Daftar isi",
+    "lessonNavigation": "Navigasi pelajaran",
+    "previous": "Pelajaran sebelumnya",
+    "next": "Pelajaran berikutnya",
+    "vocabulary": {
+      "caption": "Kosakata: aksara Mandarin Tradisional, Pinyin, dan artinya",
+      "hanzi": "Mandarin Tradisional",
+      "pinyin": "Pinyin"
+    },
+    "askTutor": "Tanya tutor"
+  },
+  "assessments": {
+    "title": "Asesmen",
+    "subtitle": "Cek pemahaman untuk setiap pelajaran, dinilai di server, beserta riwayat Anda.",
+    "signInTitle": "Masuk untuk mencatat skor Anda",
+    "signInBody": "Anda tetap dapat mengerjakan kuis dari pelajarannya, tetapi hasil hanya tercatat jika Anda sudah masuk.",
+    "signIn": "Masuk",
+    "loadFailed": "Percobaan Anda sebelumnya belum dapat dimuat dari cloud saat ini.",
+    "stats": {
+      "passed": "Kuis lulus",
+      "passedDetail": "skor terbaik ≥ {score}%",
+      "average": "Rata-rata skor terbaik",
+      "averageDetail": "dari kuis yang dikerjakan",
+      "attempts": "Percobaan",
+      "attemptsDetail": "{count, plural, other {pada # kuis}}"
+    },
+    "chart": {
+      "title": "Riwayat skor",
+      "description": "Setiap titik adalah satu percobaan, sesuai urutan pengerjaan.",
+      "emptyTitle": "Belum cukup percobaan",
+      "emptyBody": "Riwayat skor Anda muncul setelah dua kali mengerjakan kuis.",
+      "passMark": "Lulus {score}%",
+      "tooltip": "Percobaan {n}: {score}%",
+      "aria": "Grafik garis {count} skor kuis dari waktu ke waktu. Tabel bank soal di bawah memuat hasil yang sama."
+    },
+    "bank": {
+      "title": "Bank soal",
+      "description": "{quizzes} kuis · {questions} pertanyaan",
+      "lesson": "Pelajaran",
+      "questions": "Pertanyaan",
+      "best": "Terbaik",
+      "attempts": "Percobaan",
+      "status": "Status",
+      "open": "Buka kuis",
+      "notAttempted": "Belum dikerjakan",
+      "passed": "Lulus",
+      "notPassed": "Belum lulus",
+      "take": "Kerjakan",
+      "retake": "Ulangi"
+    },
+    "recent": {
+      "title": "Percobaan terbaru",
+      "emptyTitle": "Belum ada percobaan",
+      "emptyBody": "Kerjakan cek pemahaman di akhir pelajaran mana pun."
+    }
+  },
+  "simulations": {
+    "title": "Lab simulasi",
+    "subtitle": "Simulator interaktif untuk melihat prinsip teknik bekerja.",
+    "disclaimer": "Ini adalah pendekatan edukatif yang dibuat untuk menunjukkan prinsip. Simulator ini tidak mereproduksi peralatan industri atau sistem pabrikan mana pun, dan bukan prosedur untuk bekerja pada mesin sungguhan.",
+    "allSimulations": "Semua simulasi",
+    "relatedLessons": "Pelajaran terkait",
+    "circuit": {
+      "controls": "Rangkaian",
+      "voltage": "Tegangan sumber",
+      "voltageHint": "Hanya DC tegangan rendah (0–24 V), seperti di meja latihan.",
+      "topology": "Sambungan",
+      "series": "Seri",
+      "parallel": "Paralel",
+      "count": "Jumlah resistor",
+      "diagram": "Skema",
+      "equivalent": "R ekuivalen",
+      "totalCurrent": "Arus total",
+      "totalPower": "Daya total",
+      "calculations": "Perhitungan langsung",
+      "seriesRule": "Seri: R = R1 + R2 + … ; arus yang sama mengalir melalui setiap resistor.",
+      "parallelRule": "Paralel: 1/R = 1/R1 + 1/R2 + … ; setiap cabang mendapat tegangan sumber penuh.",
+      "component": "Komponen",
+      "overRating": "melebihi rating",
+      "warnings": {
+        "high-current": "Arus total di atas 1 A: besar untuk rangkaian latihan kecil. Kabel dan catu daya akan memanas.",
+        "resistor-over-rating": "Setidaknya satu resistor mendisipasikan lebih dari {rating} W, rating resistor kecil yang umum. Resistor itu akan terlalu panas."
+      }
+    },
+    "vacuum": {
+      "controls": "Kontrol",
+      "pump": "Pompa roughing",
+      "valve": "Valve isolasi",
+      "on": "Nyala",
+      "off": "Mati",
+      "open": "Terbuka",
+      "closed": "Tertutup",
+      "leak": "Kebocoran simulasi",
+      "none": "Tidak ada",
+      "efficiency": "Efisiensi pompa",
+      "efficiencyHint": "Efisiensi lebih rendah meniru pompa yang aus atau kurang optimal.",
+      "speed": "Kecepatan simulasi",
+      "pause": "Jeda",
+      "resume": "Lanjutkan",
+      "vent": "Buka ke atmosfer",
+      "system": "Sistem vakum",
+      "aria": "Skema chamber, gauge, valve isolasi, dan pompa",
+      "chamber": "Chamber (50 L)",
+      "gauge": "Gauge",
+      "leakLabel": "Bocor",
+      "valveOpenLabel": "Valve terbuka",
+      "valveClosedLabel": "Valve tertutup",
+      "pumpOnLabel": "Pompa berjalan",
+      "pumpOffLabel": "Pompa mati",
+      "exhaust": "Buang",
+      "pressurePa": "Tekanan (Pa)",
+      "pressureTorr": "Tekanan (Torr)",
+      "basePressure": "Tekanan dasar perkiraan",
+      "rateOfRise": "Laju kenaikan",
+      "elapsed": "Waktu simulasi",
+      "chartTitle": "Tekanan terhadap waktu",
+      "chartDescription": "Skala logaritmik: setiap garis kisi 10× garis di bawahnya.",
+      "chartAria": "Tren tekanan pada skala logaritmik; tekanan saat ini {pressure} Pa.",
+      "status": {
+        "vented": "Pada tekanan atmosfer",
+        "pumping-down": "Sedang dipompa",
+        "at-base": "Pada tekanan dasar",
+        "isolated-rising": "Terisolasi, tekanan naik"
+      },
+      "faults": {
+        "leak-suspected": "Tekanan dasar jauh di atas yang dicapai sistem sehat: curigai kebocoran. Isolasi chamber dan amati laju kenaikannya untuk memastikan.",
+        "pump-degraded": "Kecepatan pemompaan menurun: pump-down lebih lambat dan tekanan dasar lebih tinggi. Pompa sungguhan akan dijadwalkan untuk servis.",
+        "valve-closed-while-pumping": "Pompa berjalan tetapi valve isolasi tertutup, sehingga chamber tidak sedang dipompa."
+      }
+    },
+    "plc": {
+      "operatorPanel": "Panel operator",
+      "start": "START",
+      "stop": "STOP",
+      "holdHint": "Start dan Stop bersifat sesaat: tahan dengan mouse, jari, Spasi, atau Enter.",
+      "estop": "Emergency stop",
+      "guard": "Pelindung keselamatan",
+      "pressed": "Ditekan",
+      "released": "Dilepas",
+      "closed": "Tertutup",
+      "open": "Terbuka",
+      "running": "Berjalan",
+      "stopped": "Berhenti",
+      "fault": "Gangguan",
+      "ioTable": "Input dan output PLC",
+      "machine": "Mesin",
+      "resetCarriage": "Reset carriage",
+      "position": "Posisi carriage: {percent} %",
+      "atEnd": "sensor akhir langkah ON",
+      "travelling": "sensor akhir langkah OFF",
+      "ladder": "Ladder logic",
+      "ladderDescription": "Kontak dan koil hijau meneruskan daya. PLC menyelesaikan rung sekitar 10 kali per detik.",
+      "ladderAria": "Diagram ladder dengan tiga rung: seal-in motor, lampu berjalan, dan lampu gangguan",
+      "seal": "Seal-in",
+      "explainSeal": "Seal-in: menekan Start memberi energi pada koil motor Q0.0, dan kontaknya sendiri yang paralel dengan Start menjaganya tetap menyala setelah tombol dilepas. Stop, E-stop, pelindung terbuka, atau sensor akhir langkah memutus rung dan motor berhenti sampai Start ditekan lagi.",
+      "explainFailSafe": "Stop dan E-stop dirangkai normally closed, sehingga inputnya bernilai 1 saat tidak ditekan. Kabel putus terlihat seperti Stop yang ditekan: kegagalan yang aman.",
+      "safetyNote": "Mesin sungguhan menerapkan emergency stop dan interlock pelindung dengan komponen keselamatan bersertifikat, bukan logika PLC biasa seperti contoh pembelajaran ini.",
+      "io": {
+        "start": "Tombol Start",
+        "stop": "Tombol Stop (NC)",
+        "estop": "E-stop (NC)",
+        "guard": "Pelindung tertutup",
+        "endLimit": "Akhir langkah",
+        "motor": "Motor",
+        "runLamp": "Lampu berjalan",
+        "faultLamp": "Lampu gangguan"
+      }
+    },
+    "sensors": {
+      "faultsTitle": "Sisipkan gangguan",
+      "faultsDescription": "Munculkan masalah dan amati bagaimana sinyal berubah.",
+      "active": "Aktif",
+      "inactive": "Mati",
+      "pause": "Jeda",
+      "resume": "Lanjutkan",
+      "thresholdsTitle": "Ambang alarm",
+      "warning": "Peringatan pada",
+      "alarm": "Alarm pada",
+      "legendWarning": "Ambang peringatan",
+      "legendAlarm": "Ambang alarm",
+      "chartAria": "Tren langsung {parameter} dengan ambang peringatan dan alarm",
+      "logTitle": "Log kejadian",
+      "logEmpty": "Belum ada perubahan status. Sisipkan gangguan atau perketat ambang batas.",
+      "faults": {
+        "heater-runaway": "Heater tak terkendali",
+        "bearing-wear": "Bearing pompa aus",
+        "gauge-stuck": "Gauge tekanan macet"
+      },
+      "params": {
+        "temperature": "Suhu",
+        "pressure": "Tekanan chamber",
+        "vibration": "Getaran pompa"
+      },
+      "levels": {
+        "normal": "Normal",
+        "warning": "Peringatan",
+        "alarm": "Alarm",
+        "suspect": "Sensor dicurigai"
+      },
+      "explain": {
+        "temperature": {
+          "normal": "Dalam batas. Fluktuasi kecil adalah derau kontrol yang normal.",
+          "warning": "Di atas batas peringatan. Periksa keluaran controller heater dan pendinginan sebelum mencapai alarm.",
+          "alarm": "Alarm: peralatan sungguhan akan menghentikan proses untuk melindungi wafer dan perangkat keras. Kemungkinan penyebab termasuk controller atau termokopel yang rusak.",
+          "suspect": "Sinyal sama sekali tidak berubah, hal yang tidak pernah terjadi pada sensor sungguhan. Periksa termokopel dan kabelnya."
+        },
+        "pressure": {
+          "normal": "Dalam batas.",
+          "warning": "Tekanan bergeser naik: kemungkinan kebocoran, kesalahan aliran gas, atau masalah throttle valve.",
+          "alarm": "Alarm: kondisi proses di luar spesifikasi. Wafer yang diproses sekarang mungkin menjadi scrap.",
+          "suspect": "Pembacaan benar-benar datar: gauge sungguhan selalu menunjukkan sedikit derau. Curigai gauge yang macet atau terputus, dan jangan percayai nilainya."
+        },
+        "vibration": {
+          "normal": "Dalam batas.",
+          "warning": "Getaran meningkat: khas keausan bearing. Rencanakan perawatan sebelum rusak.",
+          "alarm": "Alarm: getaran tinggi berisiko membuat pompa macet. Pompa sungguhan akan dihentikan dari operasi.",
+          "suspect": "Sinyal sama sekali tidak berubah. Periksa sensor getaran."
+        }
+      }
+    },
+    "process": {
+      "recipe": "Recipe",
+      "steps": {
+        "deposition": "Deposisi",
+        "lithography": "Litografi",
+        "etch": "Etsa"
+      },
+      "depositionRate": "Laju deposisi",
+      "depositionTime": "Waktu deposisi",
+      "resistThickness": "Ketebalan resist",
+      "maskOpening": "Bukaan mask",
+      "etchRate": "Laju etsa (film)",
+      "etchTime": "Waktu etsa",
+      "resistSelectivity": "Selektivitas terhadap resist",
+      "substrateSelectivity": "Selektivitas terhadap substrat",
+      "selectivityHint": "Selektivitas = seberapa lebih cepat film teretsa dibanding bahan lain.",
+      "suggestEtch": "Atur waktu etsa untuk over-etch 20 %",
+      "crossSection": "Penampang satu fitur",
+      "stage": "Setelah langkah",
+      "stages": {
+        "deposited": "Deposisi",
+        "patterned": "Litografi",
+        "etched": "Etsa",
+        "stripped": "Pelepasan resist"
+      },
+      "before": "Sebelum etsa",
+      "after": "Sesudah",
+      "legend": {
+        "film": "Film terdeposisi",
+        "resist": "Photoresist",
+        "substrate": "Substrat"
+      },
+      "readouts": {
+        "film": "Ketebalan film",
+        "clearTime": "Waktu menembus",
+        "overEtch": "Over-etch",
+        "resistLeft": "Sisa resist"
+      },
+      "waferTop": "Wafer, tampak atas",
+      "waferAria": "Tampak atas wafer dengan kisi die, setelah langkah {stage}",
+      "modelNote": "Model sederhana: laju konstan, etsa tegak lurus sempurna dan seragam. Etsa nyata bervariasi di seluruh wafer, sehingga dipakai over-etch secukupnya untuk menembus film di semua tempat.",
+      "outcomes": {
+        "no-film": {
+          "label": "Tanpa film",
+          "explain": "Waktu deposisi nol, jadi tidak ada yang dibentuk polanya."
+        },
+        "under-etch": {
+          "label": "Kurang etsa",
+          "explain": "Etsa berhenti terlalu cepat: sekitar {remaining} nm film masih tersisa di bukaan. Fitur belum tembus dan akan gagal."
+        },
+        "cleared": {
+          "label": "Tembus",
+          "explain": "Film di bukaan sudah tembus dengan over-etch secukupnya; kehilangan substrat sekitar {loss} nm."
+        },
+        "excess-over-etch": {
+          "label": "Over-etch berlebihan",
+          "explain": "Film sudah tembus, tetapi etsa berlanjut jauh melampauinya dan menghilangkan sekitar {loss} nm substrat."
+        },
+        "resist-failure": {
+          "label": "Resist gagal",
+          "explain": "Photoresist habis sebelum etsa selesai, sehingga film yang seharusnya terlindungi ikut teretsa. Resist yang lebih tebal, selektivitas lebih tinggi, atau etsa lebih singkat akan membantu."
+        }
+      }
+    }
+  },
+  "tutor": {
+    "title": "Tutor AI",
+    "subtitle": "Bertanya, berlatih, dan mengerjakan skenario troubleshooting dengan model AI lokal.",
+    "chatTitle": "Percakapan",
+    "newConversation": "Percakapan baru",
+    "history": "Riwayat ({count})",
+    "historyLabel": "Riwayat percakapan",
+    "historyEmpty": "Belum ada percakapan. Pertanyaan Anda dan jawaban tutor akan muncul di sini.",
+    "untitled": "Tanpa judul",
+    "delete": "Hapus",
+    "cancel": "Batal",
+    "deleteAria": "Hapus percakapan: {title}",
+    "storageCloud": "Percakapan disimpan di akun Anda.",
+    "storageDevice": "Mode demo: percakapan hanya disimpan di browser ini.",
+    "status": {
+      "online": "Ollama online",
+      "offline": "Ollama offline",
+      "misconfigured": "Salah konfigurasi"
+    },
+    "model": "Model",
+    "context": "ctx {tokens}",
+    "contextHint": "Jendela konteks dalam token (OLLAMA_CONTEXT_LENGTH). Percakapan panjang dipangkas agar muat.",
+    "checkAgain": "Periksa lagi",
+    "mode": "Mode tutor",
+    "modes": {
+      "explain": {
+        "label": "Jelaskan",
+        "description": "Menjelaskan konsep dari nol: kata-kata sederhana, analogi, prinsip fisikanya, dan penggunaannya di peralatan semikonduktor."
+      },
+      "practice": {
+        "label": "Latihan",
+        "description": "Memberi soal dan latihan, menunggu jawaban Anda, lalu mengoreksi dan menjelaskan."
+      },
+      "engineer": {
+        "label": "Engineer",
+        "description": "Menyajikan skenario troubleshooting untuk latihan dan membiarkan Anda menyelidiki langkah demi langkah, seperti field service engineer."
+      }
+    },
+    "lesson": "Pelajaran",
+    "noLesson": "Tanpa pelajaran (umum)",
+    "empty": "Ajukan pertanyaan, atau mulai dengan salah satu ini:",
+    "emptyWithLesson": "Pertanyaan akan memakai pelajaran “{lesson}” sebagai konteks. Coba:",
+    "starters": {
+      "explain": {
+        "lesson": "Jelaskan gagasan utama “{lesson}” dari nol.",
+        "a": "Apa itu tegangan (voltage)? Jelaskan dengan analogi sederhana.",
+        "b": "Mengapa alat semikonduktor membutuhkan vakum?",
+        "c": "Apa fungsi PLC di sebuah mesin?"
+      },
+      "practice": {
+        "lesson": "Beri saya 3 soal latihan tentang “{lesson}”.",
+        "a": "Beri saya 3 soal pemula tentang hukum Ohm.",
+        "b": "Uji saya tentang satuan tekanan dan cara mengonversinya.",
+        "c": "Beri saya latihan singkat tentang resistor seri dan paralel."
+      },
+      "engineer": {
+        "lesson": "Beri saya skenario troubleshooting terkait “{lesson}”.",
+        "a": "Sebuah chamber vakum tidak mencapai tekanan dasar. Biarkan saya melakukan troubleshooting.",
+        "b": "Motor konveyor tidak menyala saat tombol Start ditekan. Bimbing saya mendiagnosisnya.",
+        "c": "Pembacaan sensor suhu tiba-tiba membeku. Beri saya skenarionya."
+      }
+    },
+    "you": "Anda",
+    "tutorLabel": "Tutor",
+    "thinking": "Berpikir… (jawaban pertama bisa agak lama saat model dimuat)",
+    "ended": {
+      "stopped": "Dihentikan sebelum jawaban selesai.",
+      "length": "Jawaban mencapai batas panjang. Ketik “lanjutkan” untuk sisanya."
+    },
+    "errors": {
+      "invalid": "Pesan itu tidak dapat dikirim. Periksa panjangnya lalu coba lagi.",
+      "unauthorized": "Sesi Anda telah berakhir. Masuk lagi untuk memakai tutor.",
+      "disabled": "Tutor dinonaktifkan dalam mode demo.",
+      "rate-limited": "Terlalu banyak pertanyaan dalam waktu singkat. Tunggu beberapa menit lalu coba lagi.",
+      "busy": "Tutor masih menjawab pertanyaan lain. Coba lagi setelah selesai.",
+      "offline": "Ollama tidak dapat dihubungi. Jalankan Ollama di laptop, lalu coba lagi.",
+      "misconfigured": "OLLAMA_BASE_URL harus mengarah ke laptop ini (127.0.0.1).",
+      "model-missing": "Model itu sudah tidak terpasang. Pilih model lain.",
+      "timeout": "Model terlalu lama menjawab dan dihentikan. Coba pertanyaan yang lebih pendek atau model yang lebih kecil.",
+      "failed": "Terjadi kesalahan saat menjawab. Coba lagi.",
+      "load-failed": "Percakapan itu tidak dapat dimuat atau diubah. Periksa koneksi Anda lalu coba lagi."
+    },
+    "inputLabel": "Pertanyaan Anda",
+    "placeholder": {
+      "explain": "Tanyakan konsep apa pun, misalnya “Apa itu torsi?”",
+      "practice": "Minta soal tentang suatu topik, atau jawab soal dari tutor",
+      "engineer": "Minta skenario, atau sebutkan apa yang akan Anda periksa berikutnya"
+    },
+    "enterHint": "Enter untuk mengirim · Shift+Enter untuk baris baru",
+    "send": "Kirim",
+    "stop": "Hentikan",
+    "save": {
+      "saved": "Tersimpan di akun Anda",
+      "not-saved": "Tidak tersimpan di akun Anda: Supabase tidak mengonfirmasi",
+      "device": "Disimpan di browser ini",
+      "device-failed": "Browser ini menolak menyimpan percakapan"
+    },
+    "disclaimer": "Jawaban berasal dari model AI lokal dan bisa salah. Periksa fakta penting dengan pelajaran dan referensinya. Jangan pernah memakainya sebagai instruksi untuk peralatan sungguhan.",
+    "noModels": {
+      "title": "Belum ada model yang terpasang di Ollama.",
+      "body": "Pasang model melalui terminal, lalu tekan Periksa lagi. Contohnya:",
+      "note": "Ini mengunduh sekitar 2 GB. Akademi tidak pernah mengunduh model sendiri."
+    },
+    "offline": {
+      "title": "Tutor sedang offline",
+      "body": "Akademi tidak dapat menghubungi Ollama di laptop ini.",
+      "step1": "Jalankan Ollama di laptop (menu Start → Ollama).",
+      "step2": "Pastikan ada model yang terpasang:",
+      "step3": "Tekan Periksa lagi.",
+      "misconfiguredTitle": "Konfigurasi tutor salah",
+      "misconfiguredBody": "OLLAMA_BASE_URL harus mengarah ke laptop ini (127.0.0.1, localhost, atau ::1). Tutor tetap nonaktif sampai diperbaiki.",
+      "noFake": "Tidak ada jawaban yang ditampilkan sampai model benar-benar membalas. Sementara itu, belajarlah dari pelajaran.",
+      "studyLesson": "Pelajari “{lesson}”",
+      "browseTracks": "Lihat jalur belajar"
+    },
+    "access": {
+      "signedOutTitle": "Masuk untuk memakai tutor",
+      "signedOutBody": "Tutor hanya tersedia untuk pelajar yang sudah masuk, dan percakapan Anda disimpan di akun Anda.",
+      "signIn": "Masuk",
+      "disabledTitle": "Tutor memerlukan login",
+      "disabledBody": "Supabase belum dikonfigurasi, jadi belum ada login untuk melindungi tutor. Untuk tetap mencobanya, tambahkan",
+      "disabledWarning": "ke .env.local lalu mulai ulang server. Siapa pun yang dapat membuka akademi di jaringan Anda kemudian dapat memakai tutor."
+    }
+  }
+}

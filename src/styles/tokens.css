@@ -1,0 +1,88 @@
+/*
+ * SEMTECH ACADEMY design tokens: "Industrial Command Center".
+ * Single source for colour, radius, spacing rhythm and elevation.
+ * Dark is the default theme; light is applied with <html data-theme="light">.
+ *
+ * Contrast (WCAG 2), checked for both themes:
+ *  - fg / muted / subtle on canvas, surface, raised  >= 4.5:1
+ *  - accent, success, warning, danger as text on canvas/surface/raised >= 4.5:1
+ *  - line-strong (control borders, focus outlines) on canvas/surface >= 3:1
+ *  - on-accent on accent >= 4.5:1
+ */
+
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces: charcoal to graphite */
+  --canvas: #0d1012;
+  --sunken: #101315;
+  --surface: #14181b;
+  --raised: #1a1f23;
+  --overlay: #20262b;
+
+  /* Lines */
+  --line: #2a3237;
+  --line-strong: #5d6a73;
+
+  /* Text */
+  --fg: #e4e8eb;
+  --muted: #a1abb3;
+  --subtle: #7f8a93;
+
+  /* Accent: restrained cyan, used for focus, selection and primary actions */
+  --accent: #4fc1dc;
+  --accent-strong: #6fd0e7;
+  --accent-soft: #4fc1dc1f;
+  --on-accent: #04212a;
+
+  /* Status */
+  --success: #4cc38a;
+  --success-soft: #4cc38a1f;
+  --warning: #e5ab43;
+  --warning-soft: #e5ab431f;
+  --danger: #f2766d;
+  --danger-soft: #f2766d1f;
+  --info: #4fc1dc;
+  --info-soft: #4fc1dc1f;
+
+  --shadow-overlay: 0 12px 32px -8px #000000b3;
+
+  /* Chart series (validated with the dataviz palette checks against --surface) */
+  --chart-1: #2a9fbd;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+
+  --canvas: #eef1f3;
+  --sunken: #e6eaed;
+  --surface: #ffffff;
+  --raised: #f6f8f9;
+  --overlay: #ffffff;
+
+  --line: #d3d9dd;
+  --line-strong: #7d8992;
+
+  --fg: #11171b;
+  --muted: #47535b;
+  --subtle: #5c6870;
+
+  --accent: #056f90;
+  --accent-strong: #045a75;
+  --accent-soft: #056f9014;
+  --on-accent: #ffffff;
+
+  --success: #18724a;
+  --success-soft: #18724a14;
+  --warning: #8f5b00;
+  --warning-soft: #8f5b0014;
+  --danger: #b8352a;
+  --danger-soft: #b8352a14;
+  --info: #056f90;
+  --info-soft: #056f9014;
+
+  --shadow-overlay: 0 12px 32px -8px #11171b40;
+
+  --chart-1: #0779a8;
+}

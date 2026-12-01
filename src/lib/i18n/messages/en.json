@@ -1,0 +1,711 @@
+{
+  "app": {
+    "name": "SEMTECH ACADEMY",
+    "tagline": "Learn. Simulate. Diagnose. Engineer.",
+    "skipToContent": "Skip to main content"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "more": "More",
+    "close": "Close menu",
+    "open": "Open menu",
+    "soon": "Soon",
+    "soonHint": "This section is still being built.",
+    "items": {
+      "dashboard": "Dashboard",
+      "tracks": "Tracks",
+      "simulations": "Simulation Lab",
+      "tutor": "AI Tutor",
+      "assessments": "Assessments",
+      "projects": "Projects",
+      "resources": "Resources",
+      "notebook": "Notebook",
+      "schedule": "Schedule"
+    }
+  },
+  "header": {
+    "language": "Language",
+    "languageNames": {
+      "en": "English",
+      "id": "Bahasa Indonesia"
+    },
+    "switchToLight": "Switch to light mode",
+    "switchToDark": "Switch to dark mode",
+    "demoMode": "Demo",
+    "demoModeHint": "Cloud sync is not configured. Data stays on this device."
+  },
+  "network": {
+    "online": "Online",
+    "offline": "Offline"
+  },
+  "units": {
+    "hour": "h",
+    "minute": "min"
+  },
+  "schedule": {
+    "days": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "focus": {
+      "theory": "Theory",
+      "electricalMechanical": "Electrical / mechanical",
+      "coreSubject": "Core subject",
+      "simulation": "Simulation",
+      "review": "Review",
+      "deepStudy": "Deep study",
+      "project": "Project work"
+    }
+  },
+  "dashboard": {
+    "title": "Command center",
+    "subtitle": "Your engineering academy at a glance.",
+    "today": "Today",
+    "overall": {
+      "title": "Overall progress",
+      "emptyTitle": "No progress recorded yet",
+      "emptyBody": "Open your first lesson. Progress is recorded as you read and when you mark a lesson complete.",
+      "loadFailed": "Your saved progress could not be loaded from the cloud just now. Anything you do is kept and synced when the connection returns.",
+      "recommendedStart": "Recommended start",
+      "start": "Start",
+      "continue": "Continue",
+      "overallLabel": "Overall curriculum progress",
+      "lessons": "Lessons",
+      "lessonsDetail": "completed",
+      "modules": "Modules",
+      "modulesDetail": "completed",
+      "started": "Started",
+      "startedDetail": "lessons opened",
+      "currentLesson": "Current lesson · {percent}%",
+      "nextLesson": "Next lesson",
+      "allDone": "Every available lesson is complete. New lessons will appear here.",
+      "signInTitle": "Sign in to see your progress",
+      "signInBody": "Your progress is stored in your account so it follows you between laptop and phone.",
+      "signIn": "Sign in"
+    },
+    "weekly": {
+      "title": "This week",
+      "target": "Weekly target",
+      "noSessions": "No study sessions logged this week.",
+      "missedDays": "Missed a day? The plan simply carries on. Nothing is lost."
+    },
+    "system": {
+      "title": "System status",
+      "cloud": {
+        "label": "Cloud sync (Supabase)",
+        "notConfigured": "Not configured",
+        "notConfiguredHint": "Supabase keys are not set, so the academy runs in demo mode and keeps data on this device only.",
+        "reachable": "Reachable",
+        "reachableHint": "Connected to {host}.",
+        "unreachable": "Unreachable",
+        "unreachableHint": "{host} did not respond. Cloud saving is paused until it does."
+      },
+      "ai": {
+        "label": "AI tutor (local Ollama)",
+        "online": "Online",
+        "models": "{count, plural, one {# model installed} other {# models installed}}",
+        "noModels": "No models",
+        "noModelsHint": "Ollama is running but has no models. Install one on the laptop, then reload.",
+        "offline": "Offline",
+        "offlineHint": "Ollama is not responding on the laptop. The rest of the academy keeps working.",
+        "misconfigured": "Misconfigured",
+        "misconfiguredHint": "OLLAMA_BASE_URL must point to this laptop (127.0.0.1). The tutor stays off until it does."
+      },
+      "device": {
+        "label": "This device",
+        "onlineHint": "Connected to the network.",
+        "offlineHint": "You are offline. Cloud saving and the AI tutor are paused."
+      }
+    },
+    "curriculum": {
+      "title": "Curriculum map",
+      "summary": "{tracks} tracks · {topics} topics",
+      "topics": "{count} topics"
+    },
+    "projects": {
+      "title": "Projects",
+      "notStarted": "Not started"
+    },
+    "quizzes": {
+      "title": "Quiz performance",
+      "emptyTitle": "No quiz attempts yet",
+      "emptyBody": "Scores appear after your first knowledge check.",
+      "signedOutBody": "Sign in to record your quiz scores.",
+      "passed": "Passed",
+      "averageBest": "Avg. best",
+      "viewAll": "View all assessments"
+    },
+    "notes": {
+      "title": "Recent notes",
+      "emptyTitle": "No notes yet",
+      "emptyBody": "Notes you write while studying are listed here."
+    }
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signInSubtitle": "Your progress, notes and tutor history are saved to your account.",
+    "signUpTitle": "Create account",
+    "signUpSubtitle": "One account keeps your learning in sync across laptop and phone.",
+    "email": "Email",
+    "password": "Password",
+    "passwordHint": "At least 8 characters",
+    "displayName": "Display name",
+    "optional": "Optional",
+    "signIn": "Sign in",
+    "signUp": "Create account",
+    "working": "Please wait…",
+    "noAccount": "No account yet?",
+    "haveAccount": "Already have an account?",
+    "confirmEmailTitle": "Check your email",
+    "confirmEmailBody": "We sent a confirmation link to {email}. Open it on this device to finish creating your account.",
+    "goToSignIn": "Go to sign in",
+    "demoTitle": "Accounts are not set up",
+    "demoBody": "Cloud sync (Supabase) is not configured on this server, so sign-in is unavailable. The academy still works in demo mode and saves progress on this device.",
+    "continueDemo": "Continue in demo mode",
+    "linkError": "That link is invalid or has expired. Sign in, or request a new link.",
+    "signOut": "Sign out",
+    "errors": {
+      "invalidInput": "Enter a valid email address and password.",
+      "invalidCredentials": "Email or password is incorrect.",
+      "emailNotConfirmed": "Confirm your email address first, using the link we sent you.",
+      "userExists": "An account with this email already exists. Try signing in.",
+      "weakPassword": "Choose a stronger password (at least 8 characters).",
+      "rateLimited": "Too many attempts. Wait a minute and try again.",
+      "unavailable": "The account service did not respond. Check your connection and try again.",
+      "notConfigured": "Accounts are not configured on this server."
+    }
+  },
+  "progress": {
+    "save": {
+      "signIn": "Sign in",
+      "signInSuffix": "to save your progress.",
+      "deviceHint": "Progress is saved on this device (demo mode).",
+      "cloudHint": "Progress saves to your account as you read.",
+      "retry": "Retry now",
+      "states": {
+        "idle": "Idle",
+        "saving": "Saving",
+        "saved-cloud": "Saved to cloud",
+        "saved-device": "Saved on device",
+        "pending": "Not synced",
+        "not-seeded": "Not synced",
+        "device-error": "Not saved"
+      },
+      "hints": {
+        "idle": "No changes yet.",
+        "saving": "Sending to your account…",
+        "saved-cloud": "Supabase confirmed the save.",
+        "saved-device": "Stored in this browser only.",
+        "pending": "Kept on this device; it will retry automatically when the connection returns.",
+        "not-seeded": "The cloud database has no lessons yet (run the seed). Kept on this device.",
+        "device-error": "This browser refused to store data (private mode or blocked storage)."
+      }
+    },
+    "status": {
+      "not_started": "Not started",
+      "in_progress": "In progress",
+      "completed": "Completed"
+    }
+  },
+  "tracks": {
+    "title": "Learning tracks",
+    "subtitle": "Eight tracks from engineering fundamentals to career preparation.",
+    "lessonCount": "{count, plural, =0 {No lessons yet} one {# lesson} other {# lessons}}",
+    "upcomingCount": "{count, plural, =0 {all topics covered} one {# topic coming} other {# topics coming}}",
+    "trackProgress": "{track} progress",
+    "completedOf": "{completed}/{total} done",
+    "allTracks": "All tracks",
+    "noLessonsTitle": "Lessons for this track are being written",
+    "noLessonsBody": "The syllabus below shows what this track will cover. Lessons appear here as soon as they are complete.",
+    "moduleProgress": "{module} progress",
+    "minutes": "{count} min",
+    "upcomingTitle": "Upcoming topics",
+    "upcomingBody": "On the syllabus; lessons not written yet."
+  },
+  "lesson": {
+    "sections": {
+      "introduction": "Introduction",
+      "objectives": "Learning objectives",
+      "explanation": "Explanation",
+      "terminology": "Technical terminology",
+      "equations": "Equations",
+      "examples": "Worked examples",
+      "applications": "In semiconductor equipment",
+      "mistakes": "Common mistakes",
+      "exercises": "Practice exercises",
+      "check": "Knowledge check",
+      "summary": "Summary",
+      "references": "References"
+    },
+    "objectivesLead": "By the end of this lesson you will be able to:",
+    "callouts": {
+      "analogy": "Analogy",
+      "note": "Note",
+      "safety": "Safety"
+    },
+    "figure": "Figure",
+    "variables": "Variables",
+    "symbol": "Symbol",
+    "quantity": "Quantity",
+    "unit": "Unit",
+    "exampleLabel": "Example {n}",
+    "answer": "Answer",
+    "mistake": "Mistake",
+    "instead": "Instead",
+    "exerciseLabel": "Exercise {n}",
+    "showHint": "Show hint",
+    "showSolution": "Show solution",
+    "referencesNote": "Original sources for further study. Each link was checked on the date shown.",
+    "verifiedOn": "Link checked {date}",
+    "check": {
+      "intro": "Answer every question, then submit. Your answers are scored on the server; {passing}% passes.",
+      "previousBest": "Your best so far: {score}%.",
+      "correct": "Correct",
+      "incorrect": "Not quite",
+      "checkAnswers": "Submit answers",
+      "checking": "Scoring…",
+      "tryAgain": "Try again",
+      "score": "Score: {score}%",
+      "passed": "Passed",
+      "notPassed": "Not passed yet",
+      "signIn": "Sign in",
+      "saveStatus": {
+        "saved-cloud": "Recorded in your account.",
+        "saved-device": "Recorded on this device (demo mode).",
+        "not-saved-signed-out": "Not recorded: you are signed out.",
+        "not-saved-error": "Scored, but not recorded: the cloud did not respond. Try again later.",
+        "device-error": "Scored, but this browser refused to store the result."
+      },
+      "errors": {
+        "invalid": "Those answers could not be checked. Reload the page and try again.",
+        "rate-limited": "Too many attempts in a short time. Wait a few minutes, then try again.",
+        "network": "Could not reach the server. Check your connection and try again."
+      }
+    },
+    "progressLabel": "Lesson progress",
+    "completed": "Completed",
+    "resume": "Resume where you left off",
+    "markComplete": "Mark lesson complete",
+    "breadcrumb": "Breadcrumb",
+    "tracks": "Tracks",
+    "difficulty": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "minutes": "{count} min",
+    "contents": "Contents",
+    "lessonNavigation": "Lesson navigation",
+    "previous": "Previous lesson",
+    "next": "Next lesson",
+    "vocabulary": {
+      "caption": "Vocabulary: Traditional Chinese, Pinyin and meanings",
+      "hanzi": "Traditional Chinese",
+      "pinyin": "Pinyin"
+    },
+    "askTutor": "Ask the tutor"
+  },
+  "assessments": {
+    "title": "Assessments",
+    "subtitle": "Knowledge checks for every lesson, scored on the server, with your history.",
+    "signInTitle": "Sign in to record your scores",
+    "signInBody": "You can still take any quiz from its lesson, but results are only recorded when you are signed in.",
+    "signIn": "Sign in",
+    "loadFailed": "Your earlier attempts could not be loaded from the cloud just now.",
+    "stats": {
+      "passed": "Quizzes passed",
+      "passedDetail": "best score ≥ {score}%",
+      "average": "Average best score",
+      "averageDetail": "across attempted quizzes",
+      "attempts": "Attempts",
+      "attemptsDetail": "{count, plural, one {on # quiz} other {on # quizzes}}"
+    },
+    "chart": {
+      "title": "Score history",
+      "description": "Each point is one attempt, in the order taken.",
+      "emptyTitle": "Not enough attempts yet",
+      "emptyBody": "Your score history appears after two quiz attempts.",
+      "passMark": "Pass {score}%",
+      "tooltip": "Attempt {n}: {score}%",
+      "aria": "Line chart of {count} quiz scores over time. The question bank table below lists the same results."
+    },
+    "bank": {
+      "title": "Question bank",
+      "description": "{quizzes} quizzes · {questions} questions",
+      "lesson": "Lesson",
+      "questions": "Questions",
+      "best": "Best",
+      "attempts": "Attempts",
+      "status": "Status",
+      "open": "Open quiz",
+      "notAttempted": "Not attempted",
+      "passed": "Passed",
+      "notPassed": "Not passed",
+      "take": "Take quiz",
+      "retake": "Retake"
+    },
+    "recent": {
+      "title": "Recent attempts",
+      "emptyTitle": "No attempts yet",
+      "emptyBody": "Take the knowledge check at the end of any lesson."
+    }
+  },
+  "simulations": {
+    "title": "Simulation lab",
+    "subtitle": "Interactive simulators to see engineering principles at work.",
+    "disclaimer": "These are educational approximations built to show principles. They do not reproduce any real industrial equipment or manufacturer's system, and they are not procedures for working on real machines.",
+    "allSimulations": "All simulations",
+    "relatedLessons": "Related lessons",
+    "circuit": {
+      "controls": "Circuit",
+      "voltage": "Source voltage",
+      "voltageHint": "Low-voltage DC only (0–24 V), as on a training bench.",
+      "topology": "Connection",
+      "series": "Series",
+      "parallel": "Parallel",
+      "count": "Number of resistors",
+      "diagram": "Schematic",
+      "equivalent": "Equivalent R",
+      "totalCurrent": "Total current",
+      "totalPower": "Total power",
+      "calculations": "Live calculations",
+      "seriesRule": "Series: R = R1 + R2 + … ; the same current flows through every resistor.",
+      "parallelRule": "Parallel: 1/R = 1/R1 + 1/R2 + … ; every branch has the full source voltage.",
+      "component": "Component",
+      "overRating": "over rating",
+      "warnings": {
+        "high-current": "Total current is above 1 A: a lot for a small training circuit. Wires and the supply would heat up.",
+        "resistor-over-rating": "At least one resistor dissipates more than {rating} W, the rating of a typical small resistor. It would overheat."
+      }
+    },
+    "vacuum": {
+      "controls": "Controls",
+      "pump": "Roughing pump",
+      "valve": "Isolation valve",
+      "on": "On",
+      "off": "Off",
+      "open": "Open",
+      "closed": "Closed",
+      "leak": "Simulated leak",
+      "none": "None",
+      "efficiency": "Pump efficiency",
+      "efficiencyHint": "Lower efficiency imitates a worn or under-performing pump.",
+      "speed": "Simulation speed",
+      "pause": "Pause",
+      "resume": "Resume",
+      "vent": "Vent to atmosphere",
+      "system": "Vacuum system",
+      "aria": "Schematic of chamber, gauge, isolation valve and pump",
+      "chamber": "Chamber (50 L)",
+      "gauge": "Gauge",
+      "leakLabel": "Leak",
+      "valveOpenLabel": "Valve open",
+      "valveClosedLabel": "Valve closed",
+      "pumpOnLabel": "Pump running",
+      "pumpOffLabel": "Pump off",
+      "exhaust": "Exhaust",
+      "pressurePa": "Pressure (Pa)",
+      "pressureTorr": "Pressure (Torr)",
+      "basePressure": "Expected base",
+      "rateOfRise": "Rate of rise",
+      "elapsed": "Simulated time",
+      "chartTitle": "Pressure over time",
+      "chartDescription": "Logarithmic scale: each grid line is 10× the one below.",
+      "chartAria": "Pressure trend on a logarithmic scale; current pressure {pressure} Pa.",
+      "status": {
+        "vented": "At atmosphere",
+        "pumping-down": "Pumping down",
+        "at-base": "At base pressure",
+        "isolated-rising": "Isolated, pressure rising"
+      },
+      "faults": {
+        "leak-suspected": "Base pressure is far above what a healthy system reaches: suspect a leak. Isolate the chamber and watch the rate of rise to confirm.",
+        "pump-degraded": "Pumping speed is reduced: pump-down is slower and base pressure higher. A real pump would be scheduled for service.",
+        "valve-closed-while-pumping": "The pump is running but the isolation valve is closed, so the chamber is not being pumped."
+      }
+    },
+    "plc": {
+      "operatorPanel": "Operator panel",
+      "start": "START",
+      "stop": "STOP",
+      "holdHint": "Start and Stop are momentary: hold with the mouse, finger, Space or Enter.",
+      "estop": "Emergency stop",
+      "guard": "Safety guard",
+      "pressed": "Pressed",
+      "released": "Released",
+      "closed": "Closed",
+      "open": "Open",
+      "running": "Running",
+      "stopped": "Stopped",
+      "fault": "Fault",
+      "ioTable": "PLC inputs and outputs",
+      "machine": "Machine",
+      "resetCarriage": "Reset carriage",
+      "position": "Carriage position: {percent} %",
+      "atEnd": "end-of-travel sensor ON",
+      "travelling": "end-of-travel sensor OFF",
+      "ladder": "Ladder logic",
+      "ladderDescription": "Green contacts and coils pass power. The PLC solves the rungs about 10 times per second.",
+      "ladderAria": "Ladder diagram with three rungs: motor seal-in, running lamp and fault lamp",
+      "seal": "Seal-in",
+      "explainSeal": "Seal-in: pressing Start energizes the motor coil Q0.0, and its own contact in parallel with Start keeps it on after you release the button. Stop, E-stop, an open guard or the end-of-travel sensor breaks the rung and the motor stops until Start is pressed again.",
+      "explainFailSafe": "Stop and E-stop are wired normally closed, so their inputs are 1 when not pressed. A broken wire looks like a pressed Stop: the safe failure.",
+      "safetyNote": "Real machines implement emergency stops and guard interlocks with certified safety components, not ordinary PLC logic like this teaching example.",
+      "io": {
+        "start": "Start button",
+        "stop": "Stop button (NC)",
+        "estop": "E-stop (NC)",
+        "guard": "Guard closed",
+        "endLimit": "End of travel",
+        "motor": "Motor",
+        "runLamp": "Running lamp",
+        "faultLamp": "Fault lamp"
+      }
+    },
+    "sensors": {
+      "faultsTitle": "Fault injection",
+      "faultsDescription": "Introduce a problem and watch how the signals change.",
+      "active": "Active",
+      "inactive": "Off",
+      "pause": "Pause",
+      "resume": "Resume",
+      "thresholdsTitle": "Alarm thresholds",
+      "warning": "Warning at",
+      "alarm": "Alarm at",
+      "legendWarning": "Warning threshold",
+      "legendAlarm": "Alarm threshold",
+      "chartAria": "Live trend of {parameter} with warning and alarm thresholds",
+      "logTitle": "Event log",
+      "logEmpty": "No state changes yet. Inject a fault or tighten a threshold.",
+      "faults": {
+        "heater-runaway": "Heater runaway",
+        "bearing-wear": "Pump bearing wear",
+        "gauge-stuck": "Pressure gauge stuck"
+      },
+      "params": {
+        "temperature": "Temperature",
+        "pressure": "Chamber pressure",
+        "vibration": "Pump vibration"
+      },
+      "levels": {
+        "normal": "Normal",
+        "warning": "Warning",
+        "alarm": "Alarm",
+        "suspect": "Sensor suspect"
+      },
+      "explain": {
+        "temperature": {
+          "normal": "Within limits. Small fluctuations are normal control noise.",
+          "warning": "Above the warning limit. Check the heater controller output and cooling before it reaches alarm.",
+          "alarm": "Alarm: a real tool would stop processing to protect wafers and hardware. Possible causes include a failed controller or thermocouple.",
+          "suspect": "The signal is not changing at all, which a real sensor never does. Check the thermocouple and its wiring."
+        },
+        "pressure": {
+          "normal": "Within limits.",
+          "warning": "Pressure is drifting high: possible leak, gas flow error or throttle-valve problem.",
+          "alarm": "Alarm: process conditions are out of specification. Wafers processed now may be scrapped.",
+          "suspect": "The reading is perfectly flat: real gauges always show some noise. Suspect a stuck or disconnected gauge, and do not trust the value."
+        },
+        "vibration": {
+          "normal": "Within limits.",
+          "warning": "Vibration is rising: typical of bearing wear. Plan maintenance before it fails.",
+          "alarm": "Alarm: high vibration risks pump seizure. A real pump would be taken out of service.",
+          "suspect": "The signal is not changing at all. Check the vibration sensor."
+        }
+      }
+    },
+    "process": {
+      "recipe": "Recipe",
+      "steps": {
+        "deposition": "Deposition",
+        "lithography": "Lithography",
+        "etch": "Etch"
+      },
+      "depositionRate": "Deposition rate",
+      "depositionTime": "Deposition time",
+      "resistThickness": "Resist thickness",
+      "maskOpening": "Mask opening",
+      "etchRate": "Etch rate (film)",
+      "etchTime": "Etch time",
+      "resistSelectivity": "Selectivity to resist",
+      "substrateSelectivity": "Selectivity to substrate",
+      "selectivityHint": "Selectivity = how much faster the film etches than the other material.",
+      "suggestEtch": "Set etch time for 20 % over-etch",
+      "crossSection": "Cross-section of one feature",
+      "stage": "After step",
+      "stages": {
+        "deposited": "Deposition",
+        "patterned": "Lithography",
+        "etched": "Etch",
+        "stripped": "Resist strip"
+      },
+      "before": "Before etch",
+      "after": "After",
+      "legend": {
+        "film": "Deposited film",
+        "resist": "Photoresist",
+        "substrate": "Substrate"
+      },
+      "readouts": {
+        "film": "Film thickness",
+        "clearTime": "Time to clear",
+        "overEtch": "Over-etch",
+        "resistLeft": "Resist left"
+      },
+      "waferTop": "Wafer, top view",
+      "waferAria": "Top view of a wafer with a grid of dies, after the {stage} step",
+      "modelNote": "Simplified model: constant rates, perfectly vertical and uniform etching. Real etches vary across the wafer, so a modest over-etch is used to clear the film everywhere.",
+      "outcomes": {
+        "no-film": {
+          "label": "No film",
+          "explain": "Deposition time is zero, so there is nothing to pattern."
+        },
+        "under-etch": {
+          "label": "Under-etched",
+          "explain": "The etch stopped too early: about {remaining} nm of film remains in the opening. The feature is not cleared and would fail."
+        },
+        "cleared": {
+          "label": "Cleared",
+          "explain": "The film is cleared in the opening with a modest over-etch; substrate loss is about {loss} nm."
+        },
+        "excess-over-etch": {
+          "label": "Excess over-etch",
+          "explain": "The film cleared, but etching continued well beyond that and removed about {loss} nm of substrate."
+        },
+        "resist-failure": {
+          "label": "Resist failure",
+          "explain": "The photoresist was fully consumed before the etch ended, so film that should have been protected was etched too. Thicker resist, higher selectivity or a shorter etch would help."
+        }
+      }
+    }
+  },
+  "tutor": {
+    "title": "AI Tutor",
+    "subtitle": "Ask questions, practise and work through troubleshooting scenarios with a local AI model.",
+    "chatTitle": "Conversation",
+    "newConversation": "New conversation",
+    "history": "History ({count})",
+    "historyLabel": "Conversation history",
+    "historyEmpty": "No conversations yet. Your questions and the tutor's answers will appear here.",
+    "untitled": "Untitled",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "deleteAria": "Delete conversation: {title}",
+    "storageCloud": "Conversations are saved to your account.",
+    "storageDevice": "Demo mode: conversations are stored in this browser only.",
+    "status": {
+      "online": "Ollama online",
+      "offline": "Ollama offline",
+      "misconfigured": "Misconfigured"
+    },
+    "model": "Model",
+    "context": "ctx {tokens}",
+    "contextHint": "Context window in tokens (OLLAMA_CONTEXT_LENGTH). Longer conversations are trimmed to fit.",
+    "checkAgain": "Check again",
+    "mode": "Tutor mode",
+    "modes": {
+      "explain": {
+        "label": "Explain",
+        "description": "Explains a concept from zero: plain words, an analogy, the physics, and how it is used in semiconductor equipment."
+      },
+      "practice": {
+        "label": "Practice",
+        "description": "Gives you questions and exercises, waits for your answers, then corrects and explains."
+      },
+      "engineer": {
+        "label": "Engineer",
+        "description": "Presents a training troubleshooting scenario and lets you investigate step by step, like a field service engineer."
+      }
+    },
+    "lesson": "Lesson",
+    "noLesson": "No lesson (general)",
+    "empty": "Ask a question, or start with one of these:",
+    "emptyWithLesson": "Questions will use the lesson “{lesson}” as context. Try:",
+    "starters": {
+      "explain": {
+        "lesson": "Explain the main idea of “{lesson}” from zero.",
+        "a": "What is voltage? Explain it with a simple analogy.",
+        "b": "Why do semiconductor tools need a vacuum?",
+        "c": "What does a PLC do in a machine?"
+      },
+      "practice": {
+        "lesson": "Give me 3 practice questions about “{lesson}”.",
+        "a": "Give me 3 beginner questions about Ohm's law.",
+        "b": "Quiz me on pressure units and converting between them.",
+        "c": "Give me a short exercise on series and parallel resistors."
+      },
+      "engineer": {
+        "lesson": "Give me a troubleshooting scenario related to “{lesson}”.",
+        "a": "A vacuum chamber will not reach base pressure. Let me troubleshoot it.",
+        "b": "A conveyor motor will not start when I press Start. Walk me through a diagnosis.",
+        "c": "A temperature sensor reading suddenly freezes. Give me a scenario."
+      }
+    },
+    "you": "You",
+    "tutorLabel": "Tutor",
+    "thinking": "Thinking… (the first answer can take a while while the model loads)",
+    "ended": {
+      "stopped": "Stopped before the answer was finished.",
+      "length": "The answer reached the length limit. Ask “continue” for the rest."
+    },
+    "errors": {
+      "invalid": "That message could not be sent. Check its length and try again.",
+      "unauthorized": "Your session has ended. Sign in again to use the tutor.",
+      "disabled": "The tutor is turned off in demo mode.",
+      "rate-limited": "Too many questions in a short time. Wait a few minutes and try again.",
+      "busy": "The tutor is still answering another question. Try again when it has finished.",
+      "offline": "Ollama is not reachable. Start Ollama on the laptop, then try again.",
+      "misconfigured": "OLLAMA_BASE_URL must point to this laptop (127.0.0.1).",
+      "model-missing": "That model is no longer installed. Choose another model.",
+      "timeout": "The model took too long to answer and was stopped. Try a shorter question or a smaller model.",
+      "failed": "Something went wrong while answering. Try again.",
+      "load-failed": "That conversation could not be loaded or changed. Check your connection and try again."
+    },
+    "inputLabel": "Your question",
+    "placeholder": {
+      "explain": "Ask about any concept, e.g. “What is torque?”",
+      "practice": "Ask for questions on a topic, or answer the tutor's questions",
+      "engineer": "Ask for a scenario, or say what you would check next"
+    },
+    "enterHint": "Enter to send · Shift+Enter for a new line",
+    "send": "Send",
+    "stop": "Stop",
+    "save": {
+      "saved": "Saved to your account",
+      "not-saved": "Not saved to your account: Supabase did not confirm",
+      "device": "Stored in this browser",
+      "device-failed": "This browser refused to store the conversation"
+    },
+    "disclaimer": "Answers come from a local AI model and can be wrong. Check important facts against the lessons and their references. Never use them as instructions for real equipment.",
+    "noModels": {
+      "title": "No models are installed in Ollama.",
+      "body": "Install a model in a terminal, then press Check again. For example:",
+      "note": "This downloads about 2 GB. The academy never downloads models by itself."
+    },
+    "offline": {
+      "title": "The tutor is offline",
+      "body": "The academy cannot reach Ollama on this laptop.",
+      "step1": "Start Ollama on the laptop (Start menu → Ollama).",
+      "step2": "Check it has a model installed:",
+      "step3": "Press Check again.",
+      "misconfiguredTitle": "The tutor is misconfigured",
+      "misconfiguredBody": "OLLAMA_BASE_URL must point to this laptop (127.0.0.1, localhost or ::1). The tutor stays off until it does.",
+      "noFake": "No answer is shown until the model really replies. Meanwhile, study from the lessons.",
+      "studyLesson": "Study “{lesson}”",
+      "browseTracks": "Browse tracks"
+    },
+    "access": {
+      "signedOutTitle": "Sign in to use the tutor",
+      "signedOutBody": "The tutor is only available to signed-in learners, and your conversations are saved to your account.",
+      "signIn": "Sign in",
+      "disabledTitle": "The tutor needs sign-in",
+      "disabledBody": "Supabase is not configured yet, so there is no sign-in to protect the tutor. To try it anyway, add",
+      "disabledWarning": "to .env.local and restart the server. Anyone who can open the academy on your network can then use the tutor."
+    }
+  }
+}

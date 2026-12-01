@@ -5,6 +5,9 @@ Schema: [`supabase/migrations/`](../supabase/migrations/), applied in filename o
 
 1. `20261129120000_initial_schema.sql`: all tables, constraints, triggers, RLS
 2. `20261130090000_quiz_scoring.sql`: the `submit_quiz_attempt` scoring function
+3. `20261201090000_workspace.sql`: Phase 6 columns: `project_submissions.completed_tasks` and
+   `reflection` (client-updatable; `score` still is not), `user_preferences.weekly_plan`, `study_sessions.note`
+
 Seed: [`supabase/seed.sql`](../supabase/seed.sql), generated from the curriculum source.
 
 ## Setting up a Supabase project (once)
@@ -99,3 +102,22 @@ If progress saving reports "not seeded", run the seed.
 The browser never receives correct answers or explanations before submitting; the server action returns
 them with the score. Submissions are rate-limited (30 per 10 minutes per user). If the cloud call fails,
 the learner still sees feedback, and the UI says the attempt was **not** recorded.
+
+## Workspace (Phase 6)
+
+Notes, bookmarks, project work, study sessions and the weekly plan load with the page
+(`src/features/workspace/cloud.ts`) and are written by server actions (`src/features/workspace/actions.ts`)
+through the signed-in user's client, so RLS applies.
+
+| Data | Table | Notes |
+| --- | --- | --- |
+| Notes | `notes` | `lesson_id` from the lesson slug. Saves use optimistic concurrency: the update matches the `updated_at` the editor started from; no match means a conflict, and the editor offers "load the saved version" or "keep mine". |
+| Bookmarks | `bookmarks` | `resource_id` (UUID v5 of the URL) or `lesson_id`. |
+| Project work | `project_submissions` | `submission_content` (Markdown), `completed_tasks`, `reflection`, `status` draft/submitted. Clients can never write `score`. |
+| Study log | `study_sessions` | `activity_type` in snake_case; last 120 days are loaded. |
+| Plan | `user_preferences` | `weekly_goal_minutes` and `weekly_plan` (null = default plan). |
+
+The seed publishes the six project briefs (tasks in `requirements`, rubric in `evaluation_rubric`) and the
+whole resource library (`resources` + `lesson_resources`). Demo mode keeps all of this in
+`localStorage` (`semtech:workspace:v1`); each write re-reads storage first, so two tabs also get conflict
+detection for notes.

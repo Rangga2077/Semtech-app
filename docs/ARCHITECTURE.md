@@ -30,7 +30,7 @@ src/
     ui/                Primitives: Button, Panel, StatusBadge, ProgressBar, EmptyState
     layout/            AppShell, Sidebar, Header, MobileNav, LanguageSwitcher, ThemeToggle
     dashboard/         Dashboard panels
-  features/            Business logic per domain (progress, curriculum, …), no JSX
+  features/            Business logic per domain (progress, curriculum, workspace, resources, tutor…), no JSX
   lib/
     i18n/              Locale config, request config, messages (en.json, id.json), server action
     supabase/          env validation, browser client, server client, proxy session refresh, health
@@ -91,3 +91,12 @@ The route checks access (signed in, or demo mode with `TUTOR_DEMO_MODE=on`), val
 confirms the model is installed, takes the single concurrency slot, builds the prompt with the selected
 lesson as context, and streams NDJSON back. Cloud conversations are stored under RLS; demo conversations stay
 in `localStorage`. Details: [OLLAMA_SETUP.md](OLLAMA_SETUP.md).
+
+## Learner workspace (Phase 6)
+
+Notes, bookmarks, project work, the study log and the weekly plan share one client store,
+`WorkspaceStore` (`src/features/workspace/store.ts`), mounted by `WorkspaceProvider` in the academy layout
+next to the progress and quiz providers. It talks to a `WorkspaceBackend`: server actions in cloud mode,
+`localStorage` in demo mode. The snapshot changes only after the backend confirms a write, so nothing is
+shown as saved early. Pure rules (`schedule.ts`, `markdown-export.ts`, `features/resources/library.ts`) are
+unit-tested. Details: [WORKSPACE.md](WORKSPACE.md).

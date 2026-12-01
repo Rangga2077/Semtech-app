@@ -41,15 +41,16 @@ describe("NavLink", () => {
     expect(link).toHaveAttribute("aria-current", "page");
   });
 
-  it("renders unbuilt sections as labelled text, never a dead link", async () => {
+  it("links every section now that all of them are built (no dead or placeholder entries)", async () => {
     const { NavLink } = await import("@/components/layout/nav-link");
+    const { navItems } = await import("@/components/layout/nav-items");
+    expect(navItems.every((item) => item.available)).toBe(true);
     render(
       <NextIntlClientProvider locale="en" messages={en}>
         <NavLink navKey="projects" />
       </NextIntlClientProvider>,
     );
-    expect(screen.queryByRole("link", { name: /Projects/ })).not.toBeInTheDocument();
-    expect(screen.getByText("Projects")).toBeInTheDocument();
-    expect(screen.getByText("Soon")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects");
+    expect(screen.queryByText("Soon")).not.toBeInTheDocument();
   });
 });

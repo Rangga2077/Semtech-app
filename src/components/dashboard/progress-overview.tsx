@@ -23,7 +23,7 @@ function Metric({ label, value, detail }: { label: string; value: string; detail
 function LessonLink({ refItem, eyebrow, cta }: { refItem: LessonRef; eyebrow: string; cta: string }) {
   const locale = useLocale();
   return (
-    <Link href={`/lessons/${refItem.slug}`} className="group flex items-center gap-3 rounded-md border border-line bg-raised p-3 hover:border-line-strong">
+    <Link href={`/lessons/${refItem.slug}`} className="group flex min-w-0 items-center gap-3 rounded-md border border-line bg-raised p-3 hover:border-line-strong">
       <div className="min-w-0 flex-1">
         <p className="font-mono text-[11px] uppercase tracking-wider text-subtle">{eyebrow}</p>
         <p className="mt-1 truncate text-sm font-medium text-fg">

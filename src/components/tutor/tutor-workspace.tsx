@@ -22,7 +22,7 @@ import {
   type TutorErrorCode,
   type TutorMode,
 } from "@/features/tutor/types";
-import { TutorMarkdown } from "./markdown";
+import { MarkdownView } from "@/components/ui/markdown";
 
 type ItemState = "streaming" | "done" | "length" | "stopped" | "error";
 
@@ -484,7 +484,7 @@ export function TutorWorkspace(props: TutorWorkspaceProps) {
                         <Bot aria-hidden="true" className="h-3.5 w-3.5" />
                         {t("tutorLabel")}
                       </p>
-                      {item.content ? <TutorMarkdown text={item.content} /> : null}
+                      {item.content ? <MarkdownView text={item.content} /> : null}
                       {item.state === "streaming" && !item.content ? (
                         <p className="flex items-center gap-2 text-muted">
                           <Loader2 aria-hidden="true" className="h-4 w-4 animate-spin" />

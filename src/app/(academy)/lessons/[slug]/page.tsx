@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
-import { Bot, ChevronLeft, ChevronRight, Clock, GraduationCap } from "lucide-react";
+import { Bot, ChevronLeft, ChevronRight, Clock, GraduationCap, NotebookPen } from "lucide-react";
+import { BookmarkButton } from "@/components/workspace/shared";
 import { LessonProgressHeader, LessonReadingTracker, MarkCompleteButton } from "@/components/learning/lesson-progress-controls";
 import { LessonView } from "@/components/learning/lesson-view";
 import { getLessonContext } from "@/features/curriculum/catalog";
@@ -66,6 +67,11 @@ export default async function LessonPage({ params }: PageProps<"/lessons/[slug]"
                 <Bot aria-hidden="true" className="h-3.5 w-3.5" />
                 {t("askTutor")}
               </Link>
+              <Link href={`/notebook?new=1&lesson=${lesson.slug}`} className="inline-flex items-center gap-1 text-accent hover:underline">
+                <NotebookPen aria-hidden="true" className="h-3.5 w-3.5" />
+                {t("addNote")}
+              </Link>
+              <BookmarkButton kind="lesson" target={lesson.slug} label={localize(lesson.title, locale)} />
             </p>
             <LessonProgressHeader lessonSlug={lesson.slug} />
             <details className="rounded-md border border-line bg-surface p-3 lg:hidden">

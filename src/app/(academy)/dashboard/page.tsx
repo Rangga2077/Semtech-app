@@ -1,12 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
-import { ProjectsPanel, QuizPanel, RecentNotesPanel } from "@/components/dashboard/activity-panels";
+import { QuizPanel } from "@/components/dashboard/activity-panels";
 import { CurriculumMapPanel } from "@/components/dashboard/curriculum-map-panel";
 import { ProgressOverviewPanel } from "@/components/dashboard/progress-overview-panel";
 import { SystemStatusPanel, SystemStatusPanelSkeleton } from "@/components/dashboard/system-status-panel";
-import { WeeklyPlanPanel } from "@/components/dashboard/weekly-plan-panel";
-import { getLearnerSnapshot } from "@/features/progress/learner-snapshot";
+import { ProjectsPanel, RecentNotesPanel, WeeklyPanel } from "@/components/dashboard/workspace-panels";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("dashboard");
@@ -16,7 +15,6 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function DashboardPage() {
   const t = await getTranslations("dashboard");
   const format = await getFormatter();
-  const snapshot = await getLearnerSnapshot();
   const now = new Date();
 
   return (
@@ -40,14 +38,14 @@ export default async function DashboardPage() {
           <Suspense fallback={<SystemStatusPanelSkeleton />}>
             <SystemStatusPanel />
           </Suspense>
-          <WeeklyPlanPanel snapshot={snapshot} now={now} />
+          <WeeklyPanel />
         </div>
       </div>
 
       <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-        <ProjectsPanel snapshot={snapshot} />
+        <ProjectsPanel />
         <QuizPanel />
-        <RecentNotesPanel snapshot={snapshot} />
+        <RecentNotesPanel />
       </div>
     </div>
   );

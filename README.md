@@ -19,8 +19,8 @@ locally, and the Android phone reaches the laptop over the same Wi-Fi or Tailsca
 | 3 | Assessments: server-side scoring, question bank, score history | Done |
 | 4 | Simulation lab: circuit, vacuum, PLC, sensor monitoring, semiconductor process | Done |
 | 5 | AI tutor: local Ollama, streaming, Explain/Practice/Engineer modes, saved conversations | Done |
-| 6 | Projects, resources, notebook, schedule | Next |
-| 7 | PWA, offline sync, polish, deployment scripts | Planned |
+| 6 | Resource library (verified links), notebook with Markdown + formulas, six guided projects, study schedule | Done |
+| 7 | PWA, offline sync, polish, deployment scripts | Next |
 
 Unbuilt sections appear in the navigation as "Soon" and are not links.
 
@@ -48,6 +48,7 @@ Open http://localhost:3000. The script prints the LAN and Tailscale URLs for the
 | `npm run check` | Typecheck, lint, tests, and a check that `supabase/seed.sql` is current |
 | `npm run db:seed:generate` | Regenerate `supabase/seed.sql` from the curriculum source |
 | `npx tsx scripts/check-ollama-chat.ts [model]` | Stream one answer from local Ollama through the tutor's adapter |
+| `npx tsx scripts/verify-resources.ts` | Re-check every resource link (reports only; never edits verification dates) |
 | `.\scripts\check-services.ps1` | Read-only health report: Node, Supabase, Ollama binding, firewall, LAN, Tailscale |
 
 ## Documentation
@@ -58,6 +59,7 @@ Open http://localhost:3000. The script prints the LAN and Tailscale URLs for the
 - [docs/CURRICULUM.md](docs/CURRICULUM.md): lesson format, writing rules, status
 - [docs/SIMULATIONS.md](docs/SIMULATIONS.md): simulator models, assumptions and limits
 - [docs/OLLAMA_SETUP.md](docs/OLLAMA_SETUP.md): AI tutor setup, access rules, request flow, prompt
+- [docs/WORKSPACE.md](docs/WORKSPACE.md): resource library, notebook, projects, study schedule
 
 ## Safety
 

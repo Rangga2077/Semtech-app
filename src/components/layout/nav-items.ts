@@ -32,10 +32,10 @@ export const navItems: readonly NavItem[] = [
   { key: "simulations", href: "/simulations", icon: Activity, available: true, primary: true },
   { key: "tutor", href: "/tutor", icon: Bot, available: true, primary: true },
   { key: "assessments", href: "/assessments", icon: ClipboardCheck, available: true, primary: false },
-  { key: "projects", href: "/projects", icon: FolderKanban, available: false, primary: false },
-  { key: "resources", href: "/resources", icon: Library, available: false, primary: false },
-  { key: "notebook", href: "/notebook", icon: NotebookPen, available: false, primary: false },
-  { key: "schedule", href: "/schedule", icon: CalendarDays, available: false, primary: false },
+  { key: "projects", href: "/projects", icon: FolderKanban, available: true, primary: false },
+  { key: "resources", href: "/resources", icon: Library, available: true, primary: false },
+  { key: "notebook", href: "/notebook", icon: NotebookPen, available: true, primary: false },
+  { key: "schedule", href: "/schedule", icon: CalendarDays, available: true, primary: false },
 ];
 
 const navItemsByKey = new Map(navItems.map((item) => [item.key, item]));

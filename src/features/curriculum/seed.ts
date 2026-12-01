@@ -1,5 +1,6 @@
 import { projects } from "@/data/projects/projects";
 import { tracks } from "@/data/curriculum/tracks";
+import { library } from "@/features/resources/library";
 import { getModules } from "./catalog";
 import { contentId } from "./ids";
 import { localizeDeep } from "./localize-content";
@@ -73,7 +74,6 @@ export function generateSeedSql(): string {
   const lessonRows: (string | number | boolean | null | { raw: string })[][] = [];
   const quizRows: (string | number | boolean | null | { raw: string })[][] = [];
   const questionRows: (string | number | boolean | null | { raw: string })[][] = [];
-  const resourceRows = new Map<string, (string | number | boolean | null | { raw: string })[]>();
   const linkRows: (string | number | boolean | null | { raw: string })[][] = [];
 
   for (const track of tracks) {
@@ -100,12 +100,7 @@ export function generateSeedSql(): string {
         });
 
         lesson.references.forEach((reference, index) => {
-          const resourceId = contentId.resource(reference.url);
-          resourceRows.set(reference.url, [
-            resourceId, reference.title, reference.publisher, reference.url, "en", "reference", "beginner", true,
-            { raw: `${lit(reference.verifiedOn)}::timestamptz` },
-          ]);
-          linkRows.push([lessonId, resourceId, index + 1]);
+          linkRows.push([lessonId, contentId.resource(reference.url), index + 1]);
         });
       });
     });
@@ -120,11 +115,25 @@ export function generateSeedSql(): string {
       "id",
     ),
   );
+  // The resource library: curated resources plus every lesson reference (src/features/resources/library.ts).
+  const linked = new Set(linkRows.map((row) => `${row[0]}|${row[1]}`));
+  for (const resource of library) {
+    resource.relatedLessons.forEach((slug, index) => {
+      const key = `${contentId.lesson(slug)}|${contentId.resource(resource.url)}`;
+      if (!linked.has(key)) {
+        linked.add(key);
+        linkRows.push([contentId.lesson(slug), contentId.resource(resource.url), 100 + index]);
+      }
+    });
+  }
   parts.push(
     upsert(
       "resources",
-      ["id", "title", "publisher", "url", "language", "resource_type", "difficulty", "is_free", "verified_at"],
-      [...resourceRows.values()],
+      ["id", "title", "publisher", "url", "language", "topic", "resource_type", "difficulty", "estimated_minutes", "is_free", "verified_at", "description"],
+      library.map((r) => [
+        contentId.resource(r.url), r.title, r.publisher, r.url, r.language, r.trackSlug, r.type, r.difficulty, r.estimatedMinutes, r.isFree,
+        r.verifiedOn ? { raw: `${lit(r.verifiedOn)}::timestamptz` } : null, r.description?.en ?? null,
+      ]),
       "id",
     ),
   );
@@ -138,12 +147,17 @@ export function generateSeedSql(): string {
       "id",
     ),
   );
-  // Projects are registered now so submissions can reference them; briefs are published in Phase 6.
+  // Project briefs: the task list goes in `requirements` and the rubric in `evaluation_rubric`.
   parts.push(
     upsert(
       "projects",
-      ["id", "slug", "code", "title_en", "title_id", "sort_order", "published"],
-      projects.map((project, index) => [contentId.project(project.slug), project.slug, project.code, project.title.en, project.title.id, index + 1, false]),
+      ["id", "slug", "code", "title_en", "title_id", "description_en", "description_id", "requirements", "evaluation_rubric", "sort_order", "published"],
+      projects.map((project, index) => [
+        contentId.project(project.slug), project.slug, project.code, project.title.en, project.title.id, project.summary.en, project.summary.id,
+        { raw: jsonb(project.tasks.map((task) => ({ id: task.id, en: task.text.en, id_text: task.text.id }))) },
+        { raw: jsonb(project.rubric) },
+        index + 1, true,
+      ]),
       "id",
     ),
   );

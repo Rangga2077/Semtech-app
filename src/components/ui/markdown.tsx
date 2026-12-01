@@ -1,15 +1,22 @@
 "use client";
 
 import Markdown, { type Components } from "react-markdown";
+import rehypeKatex from "rehype-katex";
 import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import "katex/dist/katex.min.css";
 
 /**
- * Renders model output. Raw HTML in the text is not rendered (react-markdown
+ * Renders Markdown written by the learner or the tutor: GitHub-style tables
+ * and task lists, plus formulas between $…$ (inline) or $$…$$ (block),
+ * typeset with KaTeX. Raw HTML in the text is not rendered (react-markdown
  * default), and unsafe link protocols are dropped by its URL sanitiser.
  */
 const components: Components = {
   p: ({ children }) => <p className="my-2 first:mt-0 last:mb-0">{children}</p>,
-  ul: ({ children }) => <ul className="my-2 list-disc space-y-1 pl-5">{children}</ul>,
+  ul: ({ children, className }) => (
+    <ul className={className?.includes("contains-task-list") ? "my-2 space-y-1 pl-1" : "my-2 list-disc space-y-1 pl-5"}>{children}</ul>
+  ),
   ol: ({ children }) => <ol className="my-2 list-decimal space-y-1 pl-5">{children}</ol>,
   h1: ({ children }) => <p className="mb-1 mt-3 font-semibold text-fg">{children}</p>,
   h2: ({ children }) => <p className="mb-1 mt-3 font-semibold text-fg">{children}</p>,
@@ -35,10 +42,16 @@ const components: Components = {
   hr: () => <hr className="my-3 border-line" />,
 };
 
-export function TutorMarkdown({ text }: { text: string }) {
+const remarkPlugins = [remarkGfm, remarkMath];
+// throwOnError false: a typo in a formula shows the source in red instead of breaking the page.
+const rehypePlugins: [typeof rehypeKatex, { throwOnError: boolean; strict: false }][] = [[rehypeKatex, { throwOnError: false, strict: false }]];
+
+export function MarkdownView({ text, className }: { text: string; className?: string }) {
   return (
-    <Markdown remarkPlugins={[remarkGfm]} components={components}>
-      {text}
-    </Markdown>
+    <div className={className}>
+      <Markdown remarkPlugins={remarkPlugins} rehypePlugins={rehypePlugins} components={components}>
+        {text}
+      </Markdown>
+    </div>
   );
 }

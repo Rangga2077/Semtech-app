@@ -37,6 +37,24 @@ describe("project work", () => {
     await expect(asUser(db, ALICE, () => db.query("insert into public.project_submissions (project_id, score) values ($1, 100)", [projectId]))).rejects.toThrow();
   });
 
+  it("supports the optimistic lock used for conflict detection (updated_at changes on every write)", async () => {
+    type Row = { updated_at: string };
+    const before = (await asUser(db, ALICE, () => db.query<Row>("select updated_at::text from public.project_submissions"))).rows[0]!.updated_at;
+    // A write from a stale editor (wrong updated_at) changes nothing...
+    const stale = await asUser(db, ALICE, () =>
+      db.query("update public.project_submissions set reflection = 'stale' where project_id = $1 and updated_at = '2000-01-01T00:00:00Z'", [projectId]),
+    );
+    expect(stale.affectedRows ?? 0).toBe(0);
+    // ...and a write from the current version succeeds and moves updated_at on.
+    await new Promise((resolve) => setTimeout(resolve, 5));
+    const fresh = await asUser(db, ALICE, () =>
+      db.query("update public.project_submissions set reflection = 'fresh' where project_id = $1 and updated_at = $2::timestamptz", [projectId, before]),
+    );
+    expect(fresh.affectedRows).toBe(1);
+    const after = (await asUser(db, ALICE, () => db.query<Row>("select updated_at::text from public.project_submissions"))).rows[0]!.updated_at;
+    expect(after).not.toBe(before);
+  });
+
   it("hides one learner's work from another", async () => {
     const bobSees = await asUser(db, BOB, () => db.query("select * from public.project_submissions"));
     expect(bobSees.rows).toHaveLength(0);

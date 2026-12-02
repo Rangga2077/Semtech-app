@@ -127,11 +127,16 @@ describe("device backend", () => {
     await backend.setBookmark({ kind: "resource", target: "https://example.org/a", on: false });
     expect(readDeviceWorkspace(storage).bookmarks.map((b) => b.kind)).toEqual(["lesson"]);
 
-    const input = { projectSlug: "basic-electrical-circuit", completedTasks: ["series-hand"], work: "w", reflection: "", status: "submitted" as const };
+    const input = { projectSlug: "basic-electrical-circuit", completedTasks: ["series-hand"], work: "w", reflection: "", status: "submitted" as const, expectedUpdatedAt: null };
     const first = await backend.saveProjectWork(input);
-    const again = await backend.saveProjectWork({ ...input, work: "w2" });
-    expect(first.ok && again.ok && again.data.submittedAt === first.data.submittedAt).toBe(true);
-    const reopened = await backend.saveProjectWork({ ...input, status: "draft" });
+    if (!first.ok) throw new Error("first save failed");
+    const again = await backend.saveProjectWork({ ...input, work: "w2", expectedUpdatedAt: first.data.updatedAt });
+    if (!again.ok) throw new Error("second save failed");
+    expect(again.data.submittedAt).toBe(first.data.submittedAt);
+    // Saving from a stale version is a conflict, with the stored version attached.
+    const stale = await backend.saveProjectWork({ ...input, work: "w3", expectedUpdatedAt: first.data.updatedAt });
+    expect(stale).toMatchObject({ ok: false, reason: "conflict", latest: { work: "w2" } });
+    const reopened = await backend.saveProjectWork({ ...input, status: "draft", expectedUpdatedAt: again.data.updatedAt });
     expect(reopened.ok && reopened.data.submittedAt).toBe(null);
   });
 

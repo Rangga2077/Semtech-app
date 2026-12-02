@@ -5,6 +5,7 @@ import type { Theme } from "@/lib/theme";
 import { Brand } from "./brand";
 import { LanguageSwitcher } from "./language-switcher";
 import { NetworkIndicator } from "./network-indicator";
+import { SyncStatus } from "./sync-status";
 import { ThemeToggle } from "./theme-toggle";
 import { UserMenu } from "./user-menu";
 
@@ -22,8 +23,10 @@ export async function Header({ theme, mode, user }: { theme: Theme; mode: Progre
             <StatusBadge tone="info">{t("demoMode")}</StatusBadge>
           </span>
         ) : null}
+        <SyncStatus />
       </div>
       <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+        <SyncStatus className="lg:hidden" />
         <LanguageSwitcher />
         <ThemeToggle initialTheme={theme} />
         <UserMenu mode={mode} user={user} />

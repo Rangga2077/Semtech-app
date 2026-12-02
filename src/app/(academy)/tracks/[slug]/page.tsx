@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { ChevronLeft, Clock } from "lucide-react";
 import { LessonSetProgress, LessonStatusPill } from "@/components/learning/progress-indicators";
+import { SaveTrackOffline } from "@/components/pwa/save-offline";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Panel, PanelBody, PanelHeader } from "@/components/ui/panel";
 import { getTrackBySlug } from "@/data/curriculum/tracks";
@@ -38,6 +39,9 @@ export default async function TrackPage({ params }: PageProps<"/tracks/[slug]">)
         <p className="font-mono text-xs font-medium text-accent">{track.code}</p>
         <h1 className="text-xl font-semibold tracking-tight text-fg">{title}</h1>
         <p className="max-w-2xl text-sm leading-relaxed text-muted">{localize(track.description, locale)}</p>
+        {modules.length > 0 ? (
+          <SaveTrackOffline paths={[`/tracks/${track.slug}`, ...modules.flatMap((m) => m.lessons.map((l) => `/lessons/${l.slug}`))]} />
+        ) : null}
       </div>
 
       {modules.length === 0 ? (

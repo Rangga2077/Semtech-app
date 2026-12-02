@@ -210,16 +210,29 @@ export async function setCloudBookmark(
 export async function saveCloudProjectWork(supabase: SupabaseClient, input: ProjectWorkInput): Promise<MutationResult<ProjectWork>> {
   const projectId = contentId.project(input.projectSlug);
   try {
-    const existing = await supabase.from("project_submissions").select("status, submitted_at").eq("project_id", projectId).maybeSingle();
+    const existing = await supabase.from("project_submissions").select(SUBMISSION_COLUMNS).eq("project_id", projectId).maybeSingle();
     if (existing.error) return { ok: false, reason: "unavailable" };
+    const stored = existing.data as SubmissionRow | null;
+    // Changed since the editor loaded it (another tab or device): let the learner choose.
+    if (stored && stored.updated_at !== input.expectedUpdatedAt) {
+      const latest = toProjectWork(stored);
+      return latest ? { ok: false, reason: "conflict", latest } : { ok: false, reason: "unavailable" };
+    }
     const submittedAt =
-      input.status === "submitted" ? (existing.data?.status !== "draft" && existing.data?.submitted_at ? (existing.data.submitted_at as string) : new Date().toISOString()) : null;
+      input.status === "submitted" ? (stored && stored.status !== "draft" && stored.submitted_at ? stored.submitted_at : new Date().toISOString()) : null;
     // Only these columns are updatable by clients (score never is).
     const fields = { submission_content: input.work, completed_tasks: input.completedTasks, reflection: input.reflection, status: input.status, submitted_at: submittedAt };
-    const result = existing.data
-      ? await supabase.from("project_submissions").update(fields).eq("project_id", projectId).select(SUBMISSION_COLUMNS).single()
+    const result = stored
+      ? await supabase.from("project_submissions").update(fields).eq("project_id", projectId).eq("updated_at", stored.updated_at).select(SUBMISSION_COLUMNS).maybeSingle()
       : await supabase.from("project_submissions").insert({ project_id: projectId, ...fields }).select(SUBMISSION_COLUMNS).single();
-    if (result.error || !result.data) return { ok: false, reason: "unavailable" };
+    if (result.error?.code === "23505") return { ok: false, reason: "unavailable" }; // created elsewhere a moment ago; the retry reports the conflict
+    if (result.error) return { ok: false, reason: "unavailable" };
+    if (!result.data) {
+      // The row changed between the read and the update.
+      const latest = await supabase.from("project_submissions").select(SUBMISSION_COLUMNS).eq("project_id", projectId).maybeSingle();
+      const work = latest.data ? toProjectWork(latest.data as SubmissionRow) : null;
+      return work ? { ok: false, reason: "conflict", latest: work } : { ok: false, reason: "unavailable" };
+    }
     const work = toProjectWork(result.data as SubmissionRow);
     return work ? { ok: true, data: work } : { ok: false, reason: "unavailable" };
   } catch {

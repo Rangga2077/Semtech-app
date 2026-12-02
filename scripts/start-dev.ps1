@@ -24,6 +24,8 @@ $origins = @($lan)
 if ($ts -and $ts.Ip) { $origins += $ts.Ip }
 if ($ts -and $ts.DnsName) { $origins += $ts.DnsName }
 $env:DEV_ALLOWED_ORIGINS = ($origins | Where-Object { $_ }) -join ','
+# Behind Tailscale Serve (https://<name>.ts.net) Server Actions arrive from the MagicDNS origin.
+if ($ts -and $ts.DnsName) { $env:APP_ALLOWED_ORIGINS = $ts.DnsName }
 
 $models = Test-OllamaApi
 if ($null -eq $models) {

@@ -16,5 +16,7 @@ export default defineConfig({
     include: ["tests/unit/**/*.test.{ts,tsx}", "tests/integration/**/*.test.{ts,tsx}"],
     setupFiles: ["./tests/support/setup.ts"],
     restoreMocks: true,
+    // The first component test in a file pays for loading Markdown/KaTeX; under a full parallel run on a laptop that can pass 5 s.
+    testTimeout: 15_000,
   },
 });

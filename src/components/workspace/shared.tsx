@@ -6,6 +6,9 @@ import { useTranslations } from "next-intl";
 import { Bookmark, BookmarkCheck, LogIn } from "lucide-react";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { EmptyState } from "@/components/ui/empty-state";
+import { StatusBadge } from "@/components/ui/status-badge";
+import type { Draft } from "@/features/workspace/drafts";
+import { useOnlineStatus } from "@/hooks/use-online-status";
 import type { BookmarkKind, MutationFailure } from "@/features/workspace/types";
 import { cn } from "@/lib/utils/cn";
 import { useWorkspace } from "./workspace-provider";
@@ -86,4 +89,90 @@ export function BookmarkButton({ kind, target, label, size = "sm" }: { kind: Boo
       {failed ? <span role="alert" className="text-xs text-danger">{t(`errors.${failed}`)}</span> : null}
     </span>
   );
+}
+
+/** "2026-12-01T09:14:00Z" → "2026-12-01 09:14" in the viewer's time zone. */
+function localTime(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+/**
+ * State of an editor's draft: a conflict to resolve, a save waiting for the
+ * connection, or changes restored from an earlier visit. Never says "saved"
+ * for something the backend has not confirmed.
+ */
+export function DraftBanner({
+  draft,
+  savedVersionAt,
+  restored,
+  busy,
+  onRetry,
+  onLoadSaved,
+  onKeepMine,
+  onDiscard,
+}: {
+  draft: Draft | undefined;
+  /** updatedAt of the stored version (shown in a conflict). */
+  savedVersionAt: string | null;
+  restored: boolean;
+  busy: boolean;
+  onRetry: () => void;
+  onLoadSaved: () => void;
+  onKeepMine: () => void;
+  onDiscard: () => void;
+}) {
+  const t = useTranslations("workspace.drafts");
+  const online = useOnlineStatus();
+  if (!draft) return null;
+
+  if (draft.conflict) {
+    return (
+      <div role="alert" className="space-y-2 rounded-md border border-warning/40 bg-warning-soft p-3 text-xs text-fg">
+        <p className="font-medium text-warning">{t("conflictTitle")}</p>
+        <p>{t("conflictBody", { time: savedVersionAt ? localTime(savedVersionAt) : "?" })}</p>
+        <div className="flex flex-wrap gap-2">
+          <Button variant="secondary" size="sm" disabled={busy} onClick={onLoadSaved}>
+            {t("conflictLoad")}
+          </Button>
+          <Button variant="secondary" size="sm" disabled={busy} onClick={onKeepMine}>
+            {t("conflictKeep")}
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  if (draft.pending) {
+    return (
+      <div role="status" className="flex flex-wrap items-center gap-2 rounded-md border border-warning/40 bg-warning-soft px-3 py-2 text-xs text-fg">
+        <StatusBadge tone="warning">{t("pendingBadge")}</StatusBadge>
+        <span className="min-w-0 flex-1">{online ? t("pendingOnline") : t("pendingOffline")}</span>
+        <Button variant="ghost" size="sm" disabled={busy} onClick={onRetry}>
+          {t("retry")}
+        </Button>
+      </div>
+    );
+  }
+
+  if (restored) {
+    return (
+      <div role="status" className="flex flex-wrap items-center gap-2 rounded-md border border-info/40 bg-info-soft px-3 py-2 text-xs text-fg">
+        <span className="min-w-0 flex-1">{t("restored", { time: localTime(draft.savedAt) })}</span>
+        <Button
+          variant="ghost"
+          size="sm"
+          disabled={busy}
+          onClick={() => {
+            if (window.confirm(t("discardConfirm"))) onDiscard();
+          }}
+        >
+          {t("discard")}
+        </Button>
+      </div>
+    );
+  }
+  return null;
 }

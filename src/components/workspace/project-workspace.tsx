@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CheckCircle2, Download, RotateCcw, Save, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -10,9 +10,11 @@ import { ProgressBar } from "@/components/ui/progress-bar";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { getProject, projects } from "@/data/projects/projects";
 import { fileNameFor, projectToMarkdown } from "@/features/workspace/markdown-export";
+import { projectDraftKey, sameProjectFields, type ProjectDraft, type ProjectDraftFields } from "@/features/workspace/drafts";
 import { LIMITS, type MutationFailure, type ProjectStatus, type ProjectWork } from "@/features/workspace/types";
 import { cn } from "@/lib/utils/cn";
-import { FailureMessage, SignInNotice, downloadText } from "./shared";
+import { DraftBanner, FailureMessage, SignInNotice, downloadText } from "./shared";
+import { useDraftWriter } from "./use-draft-writer";
 import { useWorkspace } from "./workspace-provider";
 
 export type ProjectState = "not-started" | "in-progress" | "submitted";
@@ -42,10 +44,10 @@ export function ProjectStatusBadge({ slug }: { slug: string }) {
 
 export function ProjectWorkspace({ slug }: { slug: string }) {
   const t = useTranslations("projects");
-  const { mode, ready, data } = useWorkspace();
+  const { mode, ready, draftsReady, data } = useWorkspace();
   const [lastSave, setLastSave] = useState<string | null>(null);
   if (mode === "signed-out") return <SignInNotice next={`/projects/${slug}`} title={t("signInTitle")} body={t("signInBody")} />;
-  if (!ready) return <div className="h-64 animate-pulse rounded-lg bg-raised" aria-busy="true" />;
+  if (!ready || !draftsReady) return <div className="h-64 animate-pulse rounded-lg bg-raised" aria-busy="true" />;
   const work = data.projects[slug];
   // Remount when the stored version changes elsewhere (e.g. another tab), so the editor starts from it.
   return <Editor key={work?.updatedAt ?? "new"} slug={slug} saved={work ?? null} justSaved={Boolean(work && lastSave === work.updatedAt)} onSaved={setLastSave} />;
@@ -54,52 +56,86 @@ export function ProjectWorkspace({ slug }: { slug: string }) {
 function Editor({ slug, saved, justSaved, onSaved }: { slug: string; saved: ProjectWork | null; justSaved: boolean; onSaved: (updatedAt: string) => void }) {
   const t = useTranslations("projects");
   const locale = useLocale() === "id" ? "id" : "en";
-  const { mode, store } = useWorkspace();
+  const { mode, drafts, store } = useWorkspace();
   const project = getProject(slug) ?? projects[0]!;
-  const [done, setDone] = useState<Set<string>>(new Set(saved?.completedTasks ?? []));
-  const [work, setWork] = useState(saved?.work ?? project.submissionTemplate[locale]);
-  const [reflection, setReflection] = useState(saved?.reflection ?? "");
+  const key = projectDraftKey(slug);
+  const draft = drafts[key]?.kind === "project" ? (drafts[key] as ProjectDraft) : undefined;
+  const savedFields: ProjectDraftFields = saved
+    ? { completedTasks: saved.completedTasks, work: saved.work, reflection: saved.reflection, status: saved.status }
+    : { completedTasks: [], work: project.submissionTemplate[locale], reflection: "", status: "draft" };
+  const start = draft?.fields ?? savedFields;
+  const [done, setDone] = useState<Set<string>>(new Set(start.completedTasks));
+  const [work, setWork] = useState(start.work);
+  const [reflection, setReflection] = useState(start.reflection);
+  const [restored, setRestored] = useState(() => Boolean(draft && !draft.pending && !draft.conflict && !sameProjectFields(draft.fields, savedFields)));
   const [preview, setPreview] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<MutationFailure | null>(null);
+  const writer = useDraftWriter(store, key);
 
   const status: ProjectStatus = saved?.status ?? "draft";
-  const dirty =
-    !saved
-      ? done.size > 0 || work !== project.submissionTemplate[locale] || reflection.trim() !== ""
-      : [...done].sort().join() !== [...saved.completedTasks].sort().join() || work !== saved.work || reflection !== saved.reflection;
+  const current = (patch: Partial<ProjectDraftFields> = {}): ProjectDraftFields => ({
+    completedTasks: project.tasks.filter((task) => done.has(task.id)).map((task) => task.id),
+    work,
+    reflection,
+    status,
+    ...patch,
+  });
+  const dirty = !sameProjectFields(current(), savedFields);
 
-  useEffect(() => {
-    if (!dirty) return;
-    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
-    window.addEventListener("beforeunload", warn);
-    return () => window.removeEventListener("beforeunload", warn);
-  }, [dirty]);
-
-  async function save(nextStatus: ProjectStatus = status) {
-    setBusy(true);
-    setFailure(null);
-    const result = await store.saveProjectWork({
+  function buildDraft(fields: ProjectDraftFields): ProjectDraft {
+    const existing = store.getSnapshot().drafts[key];
+    return {
+      kind: "project",
+      key,
       projectSlug: slug,
-      completedTasks: project.tasks.filter((task) => done.has(task.id)).map((task) => task.id),
-      work,
-      reflection,
-      status: nextStatus,
-    });
-    setBusy(false);
-    if (result.ok) onSaved(result.data.updatedAt);
-    else setFailure(result.reason);
+      fields,
+      base: existing?.base ?? saved?.updatedAt ?? null,
+      savedAt: new Date().toISOString(),
+      pending: existing?.pending ?? false,
+      conflict: existing?.conflict ?? false,
+    };
   }
 
-  const toggle = (id: string) =>
-    setDone((prev) => {
-      const next = new Set(prev);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
+  /** Keep edits in this browser as a draft until a save of exactly this content is confirmed. */
+  function remember(fields: ProjectDraftFields) {
+    writer.schedule(sameProjectFields(fields, savedFields) ? null : buildDraft(fields));
+  }
 
-  const statusText = busy ? t("saving") : dirty ? t("unsaved") : saved ? (justSaved ? (mode === "cloud" ? t("savedCloud") : t("savedDevice")) : t("upToDate")) : t("notStartedHint");
+  async function save(nextStatus: ProjectStatus = status, expected?: string | null) {
+    writer.flush();
+    const fields = current({ status: nextStatus });
+    // "Keep mine" in a conflict: the learner chose to replace the stored version they have now seen.
+    const d: ProjectDraft = expected === undefined ? buildDraft(fields) : { ...buildDraft(fields), base: expected, conflict: false };
+    store.putDraft(d);
+    setBusy(true);
+    setFailure(null);
+    setRestored(false);
+    const result = await store.saveProjectDraft(d);
+    setBusy(false);
+    if (result.ok) onSaved(result.data.updatedAt);
+    // Conflicts and an unreachable cloud are shown by the draft banner; the draft is kept either way.
+    else if (result.reason !== "conflict" && result.reason !== "unavailable") setFailure(result.reason);
+  }
+
+  function discardChanges() {
+    writer.schedule(null);
+    writer.flush();
+    setRestored(false);
+    setDone(new Set(savedFields.completedTasks));
+    setWork(savedFields.work);
+    setReflection(savedFields.reflection);
+  }
+
+  const toggle = (id: string) => {
+    const next = new Set(done);
+    if (next.has(id)) next.delete(id);
+    else next.add(id);
+    setDone(next);
+    remember(current({ completedTasks: project.tasks.filter((task) => next.has(task.id)).map((task) => task.id) }));
+  };
+
+  const statusText = busy ? t("saving") : draft?.pending || draft?.conflict ? "" : dirty ? t("unsavedKept") : saved ? (justSaved ? (mode === "cloud" ? t("savedCloud") : t("savedDevice")) : t("upToDate")) : t("notStartedHint");
   const allDone = done.size === project.tasks.length;
 
   return (
@@ -144,7 +180,10 @@ function Editor({ slug, saved, justSaved, onSaved }: { slug: string; saved: Proj
           ) : (
             <textarea
               value={work}
-              onChange={(e) => setWork(e.target.value)}
+              onChange={(e) => {
+                setWork(e.target.value);
+                remember(current({ work: e.target.value }));
+              }}
               maxLength={LIMITS.projectWork}
               rows={20}
               aria-label={t("workTitle")}
@@ -164,7 +203,10 @@ function Editor({ slug, saved, justSaved, onSaved }: { slug: string; saved: Proj
           </ul>
           <textarea
             value={reflection}
-            onChange={(e) => setReflection(e.target.value)}
+            onChange={(e) => {
+              setReflection(e.target.value);
+              remember(current({ reflection: e.target.value }));
+            }}
             maxLength={LIMITS.reflection}
             rows={6}
             aria-label={t("reflectionTitle")}
@@ -175,6 +217,16 @@ function Editor({ slug, saved, justSaved, onSaved }: { slug: string; saved: Proj
       </Panel>
 
       <div className="sticky bottom-20 z-10 space-y-2 rounded-lg border border-line bg-surface/95 p-3 backdrop-blur lg:bottom-4">
+        <DraftBanner
+          draft={draft}
+          savedVersionAt={saved?.updatedAt ?? null}
+          restored={restored}
+          busy={busy}
+          onRetry={() => void save(draft?.fields.status ?? status)}
+          onLoadSaved={discardChanges}
+          onKeepMine={() => void save(draft?.fields.status ?? status, saved?.updatedAt ?? null)}
+          onDiscard={discardChanges}
+        />
         <FailureMessage reason={failure} />
         <div className="flex flex-wrap items-center gap-2">
           <p className="mr-auto text-xs text-subtle" aria-live="polite">{statusText}</p>
@@ -209,7 +261,7 @@ function Editor({ slug, saved, justSaved, onSaved }: { slug: string; saved: Proj
               {t("submit")}
             </Button>
           )}
-          <Button variant="primary" size="sm" disabled={busy || !dirty} onClick={() => void save()}>
+          <Button variant="primary" size="sm" disabled={busy || (!dirty && !draft?.pending)} onClick={() => void save()}>
             <Save aria-hidden="true" className="h-3.5 w-3.5" />
             {t("save")}
           </Button>

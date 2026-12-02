@@ -46,9 +46,11 @@ in, they ask the learner to sign in (the library stays browsable).
 - Bookmarked resources and lessons appear under "Bookmarked references" with "Insert link".
 - Export one note or all (filtered) notes as Markdown.
 - Lessons have "Add a note" (`/notebook?new=1&lesson=…`) and a bookmark button.
-- Unsaved changes: the status says so, switching notes asks for confirmation, and closing the tab warns.
+- Unsaved changes are kept as a draft in this browser (see [PWA.md](PWA.md)), so switching notes or closing
+  the tab loses nothing; the list marks notes with a draft, and "Discard changes" asks first.
 - Conflicts: if the note changed in another tab or device since the editor loaded it, saving is refused
-  and the learner chooses "load the saved version" or "keep mine" (which replaces it knowingly).
+  and the learner chooses "use the saved version" or "keep mine" (which replaces it knowingly). Project work
+  has the same check.
 
 ## Projects (`/projects`, `/projects/[slug]`)
 
@@ -78,7 +80,7 @@ downloads the brief's objectives, the task checklist, the work and the reflectio
 "This week" (study time against the goal, next planned sessions), "Projects" (status and ticked tasks per
 project) and "Recent notes" now read the workspace. They show empty states, never invented numbers.
 
-## Not yet done (Phase 7)
+## Drafts and offline sync (Phase 7)
 
-Offline queueing of workspace writes (today a failed cloud write is reported and nothing is saved),
-draft recovery after a crash, and installable PWA support.
+Note and project edits are kept as drafts in the browser until a save is confirmed, queued when the cloud
+cannot be reached, and checked for conflicts on every save. Details: [PWA.md](PWA.md).

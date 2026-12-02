@@ -37,15 +37,16 @@ export default async function AcademyLayout({ children }: LayoutProps<"/">) {
   }
 
   const key = `${mode}:${user?.id ?? "-"}`;
+  // Providers wrap the shell so the header can show what is still waiting to sync.
   return (
-    <AppShell theme={theme} mode={mode} user={user}>
-      <ProgressProvider key={`p:${key}`} mode={mode} initialRecords={records} loadFailed={progressLoadFailed}>
-        <AttemptsProvider key={`a:${key}`} mode={mode} initialAttempts={attempts} loadFailed={attemptsLoadFailed}>
-          <WorkspaceProvider key={`w:${key}`} mode={mode} initial={workspace} loadFailed={workspaceLoadFailed}>
+    <ProgressProvider key={`p:${key}`} mode={mode} initialRecords={records} loadFailed={progressLoadFailed}>
+      <AttemptsProvider key={`a:${key}`} mode={mode} initialAttempts={attempts} loadFailed={attemptsLoadFailed}>
+        <WorkspaceProvider key={`w:${key}`} mode={mode} initial={workspace} loadFailed={workspaceLoadFailed} scope={key}>
+          <AppShell theme={theme} mode={mode} user={user} cacheOwner={key}>
             {children}
-          </WorkspaceProvider>
-        </AttemptsProvider>
-      </ProgressProvider>
-    </AppShell>
+          </AppShell>
+        </WorkspaceProvider>
+      </AttemptsProvider>
+    </ProgressProvider>
   );
 }

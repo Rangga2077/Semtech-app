@@ -98,6 +98,8 @@ export const projectWorkInputSchema = z.object({
   work: z.string().max(LIMITS.projectWork),
   reflection: z.string().max(LIMITS.reflection),
   status: z.enum(["draft", "submitted"]),
+  /** updatedAt the editor started from (null: never saved). A different stored value means a conflict. */
+  expectedUpdatedAt: z.string().nullable(),
 });
 export type ProjectWorkInput = z.infer<typeof projectWorkInputSchema>;
 
@@ -148,7 +150,8 @@ export function emptyWorkspace(): WorkspaceData {
 
 export type MutationFailure = "invalid" | "unauthenticated" | "unavailable" | "not-found" | "conflict" | "device-error";
 
-export type MutationResult<T> = { ok: true; data: T } | { ok: false; reason: MutationFailure; latest?: Note };
+/** On "conflict", `latest` is the stored version the write would have overwritten. */
+export type MutationResult<T> = { ok: true; data: T } | { ok: false; reason: MutationFailure; latest?: T };
 
 /** The workspace's write operations. Implemented for the browser and for Supabase. */
 export interface WorkspaceBackend {

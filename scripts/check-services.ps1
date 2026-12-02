@@ -77,3 +77,6 @@ $ts = Get-TailscaleInfo
 if (-not $ts) { Write-Check 'Tailscale' 'WARN' 'not installed or not signed in' }
 elseif ($ts.BackendState -ne 'Running') { Write-Check 'Tailscale' 'WARN' "state: $($ts.BackendState)" }
 else { Write-Check 'Tailscale' 'OK' "$($ts.Ip) $($ts.DnsName)" }
+$serveUrl = Get-TailscaleServeUrl -Port $Port
+if ($serveUrl) { Write-Check 'Tailscale HTTPS' 'OK' "$serveUrl (tailnet only; offline mode and install work here)" }
+elseif ($ts) { Write-Check 'Tailscale HTTPS' 'WARN' "not set up. For offline mode on the phone run: tailscale serve --bg $Port" }

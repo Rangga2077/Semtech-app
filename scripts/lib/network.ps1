@@ -66,3 +66,51 @@ function Read-DotEnv {
     }
     return $values
 }
+
+function Get-TailscaleServeUrl {
+    # HTTPS address that `tailscale serve` maps to the app port, or $null.
+    # Tailnet-only (Serve, not Funnel). Read-only: never changes the config.
+    param([int]$Port = 3000)
+    $exe = Get-TailscaleCommand
+    if (-not $exe) { return $null }
+    try {
+        $serve = & $exe serve status --json 2>$null | ConvertFrom-Json
+    } catch {
+        return $null
+    }
+    if (-not $serve -or -not $serve.Web) { return $null }
+    foreach ($site in $serve.Web.PSObject.Properties) {
+        foreach ($handler in $site.Value.Handlers.PSObject.Properties) {
+            $proxy = [string]$handler.Value.Proxy
+            if ($proxy -match "(localhost|127\.0\.0\.1):$Port/?$") {
+                $hostPort = $site.Name
+                if ($hostPort -like '*:443') { $hostPort = $hostPort.Substring(0, $hostPort.Length - 4) }
+                return "https://$hostPort"
+            }
+        }
+    }
+    return $null
+}
+
+function Test-LoopbackUrl {
+    param([string]$Url)
+    try {
+        $uri = [Uri]$Url
+    } catch {
+        return $false
+    }
+    return $uri.Host -in @('127.0.0.1', 'localhost', '::1', '[::1]')
+}
+
+function Get-AppProcess {
+    # The Next.js server listening on the app port, or $null. Only returns a node process
+    # whose command line mentions next, so nothing unrelated is ever stopped.
+    param([int]$Port = 3000)
+    $owners = Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue |
+        Select-Object -ExpandProperty OwningProcess -Unique
+    foreach ($id in $owners) {
+        $proc = Get-CimInstance Win32_Process -Filter "ProcessId = $id" -ErrorAction SilentlyContinue
+        if ($proc -and $proc.Name -eq 'node.exe' -and $proc.CommandLine -match 'next') { return $proc }
+    }
+    return $null
+}

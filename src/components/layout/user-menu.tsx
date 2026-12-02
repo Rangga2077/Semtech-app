@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { LogIn, LogOut } from "lucide-react";
+import { LogIn } from "lucide-react";
 import { buttonClasses } from "@/components/ui/button";
-import { signOutAction } from "@/lib/auth/actions";
 import type { ProgressMode, SessionUser } from "@/lib/auth/session";
+import { SignOutButton } from "./sign-out-button";
 
 /** Sign-in link or signed-in account with sign-out. Nothing in demo mode. */
 export async function UserMenu({ mode, user }: { mode: ProgressMode; user: SessionUser | null }) {
@@ -20,13 +20,11 @@ export async function UserMenu({ mode, user }: { mode: ProgressMode; user: Sessi
   }
 
   return (
-    <form action={signOutAction} className="flex items-center gap-2">
+    <div className="flex items-center gap-2">
       <span className="hidden max-w-40 truncate text-xs text-muted md:inline" title={user.email ?? undefined}>
         {user.email}
       </span>
-      <button type="submit" className={buttonClasses("ghost", "icon")} aria-label={t("signOut")} title={t("signOut")}>
-        <LogOut aria-hidden="true" className="h-4 w-4" strokeWidth={1.75} />
-      </button>
-    </form>
+      <SignOutButton />
+    </div>
   );
 }

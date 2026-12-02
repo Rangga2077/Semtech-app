@@ -4,6 +4,7 @@ import type { ProgressMode, SessionUser } from "@/lib/auth/session";
 import type { Theme } from "@/lib/theme";
 import { Header } from "./header";
 import { MobileNav } from "./mobile-nav";
+import { CacheOwnerGuard, OfflineBanner } from "./sync-status";
 import { Sidebar } from "./sidebar";
 
 export async function AppShell({
@@ -11,11 +12,14 @@ export async function AppShell({
   theme,
   mode,
   user,
+  cacheOwner,
 }: {
   children: ReactNode;
   theme: Theme;
   mode: ProgressMode;
   user: SessionUser | null;
+  /** Data mode + user id; cached offline pages are cleared when it changes. */
+  cacheOwner: string;
 }) {
   const t = await getTranslations("app");
   return (
@@ -29,6 +33,8 @@ export async function AppShell({
       <Sidebar />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header theme={theme} mode={mode} user={user} />
+        <OfflineBanner />
+        <CacheOwnerGuard owner={cacheOwner} />
         {/* Bottom padding clears the Android bottom bar. */}
         <main id="main" tabIndex={-1} className="min-w-0 flex-1 px-4 pb-24 pt-5 outline-none sm:px-6 lg:px-8 lg:pb-10">
           {children}

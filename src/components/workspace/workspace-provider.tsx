@@ -40,15 +40,18 @@ export function WorkspaceProvider({
   mode,
   initial,
   loadFailed,
+  scope,
   children,
 }: {
   mode: ProgressMode;
   initial: WorkspaceData;
   loadFailed: boolean;
+  /** Data mode + user id: keeps drafts apart per account on a shared browser. */
+  scope: string;
   children: ReactNode;
 }) {
   const [store] = useState(
-    () => new WorkspaceStore({ mode, initial, backend: mode === "device" ? createDeviceBackend(browserStorage) : cloudBackend, storage: browserStorage }),
+    () => new WorkspaceStore({ mode, initial, scope, backend: mode === "device" ? createDeviceBackend(browserStorage) : cloudBackend, storage: browserStorage }),
   );
   const snapshot = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getServerSnapshot);
   useEffect(() => store.start(), [store]);

@@ -121,10 +121,12 @@ export function createDeviceBackend(storage: () => StorageLike | null, now: () =
       const parsed = projectWorkInputSchema.safeParse(input);
       if (!parsed.success) return { ok: false, reason: "invalid" };
       return update((data) => {
-        const previous = data.projects[parsed.data.projectSlug];
+        const { expectedUpdatedAt, ...fields } = parsed.data;
+        const previous = data.projects[fields.projectSlug];
+        if (previous && previous.updatedAt !== expectedUpdatedAt) return { ok: false, reason: "conflict", latest: previous };
         const time = stamp();
-        const submittedAt = parsed.data.status === "submitted" ? (previous?.status === "submitted" ? previous.submittedAt : time) : null;
-        const work = { ...parsed.data, submittedAt, updatedAt: time };
+        const submittedAt = fields.status === "submitted" ? (previous?.status === "submitted" ? previous.submittedAt : time) : null;
+        const work = { ...fields, submittedAt, updatedAt: time };
         return { ok: true, data: work, next: { ...data, projects: { ...data.projects, [work.projectSlug]: work } } };
       });
     },

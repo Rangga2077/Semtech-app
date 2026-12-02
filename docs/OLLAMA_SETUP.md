@@ -22,7 +22,8 @@ Phone / laptop browser ──HTTP──▶ Next.js on 0.0.0.0:3000 ──loopbac
    `llama3.2:1b` is faster but less accurate. Bigger models answer better but need more RAM/VRAM.
 3. Leave Ollama on its default loopback address. **Do not** set `OLLAMA_HOST=0.0.0.0` and do not
    open port 11434 in Windows Firewall. `.\scripts\check-services.ps1` reports the binding and any
-   firewall rule for the port.
+   firewall rule for the port, and `.\scripts\start-production.ps1` refuses to start if Ollama listens on
+   anything but loopback or `OLLAMA_BASE_URL` is not a loopback address.
 4. Optional settings in `.env.local` (see `.env.example`):
 
    | Variable | Default | Meaning |

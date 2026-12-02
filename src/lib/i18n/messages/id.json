@@ -187,7 +187,8 @@
       "rateLimited": "Terlalu banyak percobaan. Tunggu sebentar lalu coba lagi.",
       "unavailable": "Layanan akun tidak merespons. Periksa koneksi Anda lalu coba lagi.",
       "notConfigured": "Akun belum dikonfigurasi di server ini."
-    }
+    },
+    "signOutUnsynced": "{count, plural, other {# perubahan}} belum sampai ke akun Anda. Perubahan itu tetap di perangkat ini dan dikirim saat Anda masuk lagi di sini. Tetap keluar?"
   },
   "progress": {
     "save": {
@@ -729,6 +730,21 @@
       "not-found": "Item itu sudah tidak ada. Mungkin telah dihapus di perangkat lain.",
       "conflict": "Item ini telah diubah di tempat lain sementara itu.",
       "device-error": "Browser ini menolak menyimpan data (penyimpanan penuh atau diblokir). Tidak ada yang tersimpan."
+    },
+    "drafts": {
+      "draftBadge": "Draf",
+      "pendingBadge": "Belum sinkron",
+      "conflictBadge": "Konflik",
+      "pendingOffline": "Anda sedang offline. Perubahan Anda disimpan di perangkat ini dan akan dikirim saat koneksi kembali.",
+      "pendingOnline": "Akun Anda belum mengonfirmasi penyimpanan ini. Perubahan disimpan di perangkat ini dan dicoba lagi secara otomatis.",
+      "retry": "Coba lagi sekarang",
+      "restored": "Perubahan yang belum disimpan dari {time} dipulihkan. Perubahan ini belum disimpan.",
+      "discard": "Buang perubahan",
+      "discardConfirm": "Buang perubahan yang belum disimpan? Tindakan ini tidak dapat dibatalkan.",
+      "conflictTitle": "Ini telah diubah di tempat lain",
+      "conflictBody": "Tab atau perangkat lain menyimpan versi yang lebih baru pada {time}. Perubahan Anda disimpan di perangkat ini tetapi belum tersimpan. Pilih versi yang ingin dipertahankan.",
+      "conflictLoad": "Gunakan versi tersimpan (buang milik saya)",
+      "conflictKeep": "Pertahankan milik saya (ganti versi tersimpan)"
     }
   },
   "resources": {
@@ -783,7 +799,6 @@
     "subtitle": "Catatan Anda sendiri dalam Markdown, terhubung ke pelajaran, dengan rumus, tag, dan ekspor.",
     "signInTitle": "Masuk untuk memakai buku catatan",
     "signInBody": "Catatan disimpan di akun Anda agar mengikuti Anda di laptop dan ponsel.",
-    "discardConfirm": "Ada perubahan yang belum disimpan pada catatan ini. Buang perubahan?",
     "newNote": "Catatan baru",
     "exportAll": "Ekspor",
     "search": "Cari catatan",
@@ -797,7 +812,6 @@
     "pickNote": "Pilih catatan, atau mulai yang baru.",
     "startHint": "Mulai catatan pertama Anda. Templat memberi tujuh pertanyaan yang diajukan engineer tentang komponen apa pun.",
     "saving": "Menyimpan…",
-    "unsaved": "Ada perubahan belum disimpan",
     "savedCloud": "Tersimpan di akun Anda",
     "savedDevice": "Tersimpan di browser ini",
     "upToDate": "Tidak ada perubahan",
@@ -808,10 +822,6 @@
     "delete": "Hapus",
     "discard": "Buang",
     "save": "Simpan",
-    "conflictTitle": "Catatan ini telah diubah di tempat lain",
-    "conflictBody": "Tab atau perangkat lain menyimpan versi lebih baru pada {time} (UTC). Teks Anda belum disimpan.",
-    "conflictLoad": "Muat versi tersimpan (buang milik saya)",
-    "conflictKeep": "Pertahankan milik saya (ganti versi tersimpan)",
     "titleLabel": "Judul",
     "lessonLabel": "Pelajaran terkait",
     "noLesson": "Tidak ada",
@@ -830,7 +840,10 @@
     "previewEmpty": "Belum ada yang dapat dipratinjau.",
     "referencesTitle": "Referensi yang ditandai",
     "referencesEmpty": "Tandai sumber di perpustakaan (atau pelajaran) untuk menautkannya dari catatan Anda.",
-    "insertLink": "Sisipkan tautan"
+    "insertLink": "Sisipkan tautan",
+    "untitled": "Catatan tanpa judul",
+    "unsavedKept": "Perubahan belum disimpan (tersimpan di perangkat ini)",
+    "confirmDiscard": "Buang catatan ini"
   },
   "projects": {
     "title": "Proyek",
@@ -845,7 +858,6 @@
     "signInTitle": "Masuk untuk mengerjakan proyek",
     "signInBody": "Kemajuan tugas, hasil kerja, dan refleksi Anda disimpan di akun Anda.",
     "saving": "Menyimpan…",
-    "unsaved": "Ada perubahan belum disimpan",
     "savedCloud": "Tersimpan di akun Anda",
     "savedDevice": "Tersimpan di browser ini",
     "upToDate": "Tidak ada perubahan",
@@ -881,7 +893,8 @@
       "beginning": "Awal",
       "developing": "Berkembang",
       "proficient": "Mahir"
-    }
+    },
+    "unsavedKept": "Perubahan belum disimpan (tersimpan di perangkat ini)"
   },
   "scheduler": {
     "title": "Jadwal belajar",
@@ -922,5 +935,54 @@
     "addPlanned": "Tambah sesi",
     "resetPlan": "Rencana bawaan",
     "savePlan": "Simpan rencana"
+  },
+  "sync": {
+    "pending": "{count, plural, other {# perubahan belum sinkron}}",
+    "syncing": "Menyinkronkan…",
+    "hint": "Perubahan ini disimpan di perangkat ini dan dicoba lagi secara otomatis. Klik untuk mencoba sekarang.",
+    "offlineTitle": "Anda sedang offline.",
+    "offlineBody": "Halaman yang pernah Anda buka tetap bisa digunakan, dan suntingan Anda disimpan di perangkat ini sampai koneksi kembali. Tutor AI, kuis, dan sumber eksternal memerlukan koneksi.",
+    "offlineLink": "Apa yang berfungsi offline"
+  },
+  "offline": {
+    "unsupported": "Penyimpanan offline berfungsi saat akademi dibuka melalui HTTPS (alamat Tailscale) atau di laptop itu sendiri (localhost). Alamat ini memakai http biasa, sehingga peramban tidak mengizinkannya.",
+    "saveTrack": "Simpan {count} halaman untuk offline",
+    "refresh": "Perbarui salinan offline",
+    "saving": "Menyimpan {done} dari {total}…",
+    "partial": "{failed, plural, other {# halaman}} tidak dapat disimpan. Periksa koneksi lalu coba lagi.",
+    "cachedCount": "{cached} dari {total} tersedia offline di perangkat ini.",
+    "available": "Tersedia offline",
+    "pageTitle": "Anda sedang offline",
+    "pageBody": "Halaman ini belum disimpan di perangkat ini, dan laptop yang menjalankan akademi tidak dapat dijangkau saat ini.",
+    "worksTitle": "Berfungsi offline",
+    "works": {
+      "lessons": "Pelajaran dan jalur yang pernah Anda buka, atau yang disimpan dengan “Simpan untuk offline” di halaman jalur.",
+      "simulators": "Simulator di halaman yang pernah Anda buka (berjalan di peramban).",
+      "drafts": "Menyunting catatan dan proyek: perubahan disimpan di perangkat ini dan disinkronkan nanti."
+    },
+    "needsTitle": "Memerlukan koneksi",
+    "needs": {
+      "tutor": "Tutor AI (berjalan di laptop).",
+      "quizzes": "Mengirim kuis (skor dihitung di server).",
+      "resources": "Sumber eksternal di perpustakaan.",
+      "sync": "Menyimpan ke akun Anda. Tidak ada yang ditampilkan tersimpan sebelum cloud mengonfirmasi."
+    },
+    "cachedTitle": "Tersedia di perangkat ini",
+    "cachedEmpty": "Belum ada halaman yang disimpan. Buka pelajaran saat online, atau gunakan “Simpan untuk offline” di halaman jalur.",
+    "retry": "Coba lagi"
+  },
+  "errors": {
+    "title": "Halaman ini tidak dapat dimuat",
+    "body": "Terjadi kesalahan saat memuatnya. Data yang tersimpan tidak terpengaruh. Coba lagi, dan jika terus terjadi, pastikan laptop dan Supabase dapat dijangkau.",
+    "offlineBody": "Anda sedang offline dan halaman ini belum disimpan di perangkat ini. Sambungkan kembali lalu coba lagi.",
+    "reference": "Referensi: {id}",
+    "retry": "Coba lagi",
+    "dashboard": "Ke dasbor"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Alamat ini tidak cocok dengan halaman mana pun di akademi. Tautannya mungkin lama atau salah ketik.",
+    "dashboard": "Ke dasbor",
+    "tracks": "Lihat jalur"
   }
 }

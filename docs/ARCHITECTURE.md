@@ -42,7 +42,8 @@ src/
   proxy.ts             Next 16 "proxy" (formerly middleware): refreshes the Supabase session
 tests/
   unit/ integration/ e2e/
-scripts/               PowerShell: start-dev, check-services (+ shared helpers)
+scripts/               PowerShell: start-dev, start-production, stop-services, check-services (+ shared helpers)
+public/                Service worker (sw.js) and app icons
 ```
 
 Business logic lives in `features/` and `lib/` as plain functions so it can be unit tested;
@@ -74,7 +75,11 @@ mounts `ProgressProvider`, a thin React wrapper over the framework-free `Progres
 (`src/features/progress/progress-store.ts`). Lesson content is rendered from the bundled
 source; database ids are derived from slugs (UUID v5) so progress rows reference seeded lessons.
 
-## Security baseline (Phase 1)
+## Security baseline
+
+Full list: [SECURITY.md](SECURITY.md). Since Phase 7 every page also gets a nonce-based Content-Security-Policy
+from `src/proxy.ts` (`src/lib/security/csp.ts`).
+
 
 - Security headers on every response (`nosniff`, `DENY` framing, strict referrer, permissions policy).
 - `poweredByHeader` off.
@@ -100,3 +105,18 @@ next to the progress and quiz providers. It talks to a `WorkspaceBackend`: serve
 `localStorage` in demo mode. The snapshot changes only after the backend confirms a write, so nothing is
 shown as saved early. Pure rules (`schedule.ts`, `markdown-export.ts`, `features/resources/library.ts`) are
 unit-tested. Details: [WORKSPACE.md](WORKSPACE.md).
+
+## Offline, PWA and deployment (Phase 7)
+
+- **PWA:** manifest (`src/app/manifest.ts`), icons, and a hand-written service worker (`public/sw.js`): network
+  first for pages with a cache fallback, cache first for hashed build files, an offline page, and nothing cached
+  for API routes, auth or server actions. It runs only in production builds on HTTPS or localhost. The page
+  cache is cleared on sign-out and when the account changes. Details: [PWA.md](PWA.md).
+- **Sync:** `WorkspaceStore` keeps note/project drafts in `localStorage`, retries pending ones, and stops at
+  conflicts for the learner to decide. The providers now wrap `AppShell` so the header can show
+  "N changes not synced".
+- **Error states:** `error.tsx` (academy and root), `not-found.tsx`, `global-error.tsx`. No `loading.tsx`:
+  it would make Next stream a 200 before `notFound()`, and the service worker would cache error pages.
+- **Deployment:** `scripts/start-production.ps1`, `stop-services.ps1`, `check-services.ps1`;
+  [LOCAL_SERVER_SETUP.md](LOCAL_SERVER_SETUP.md), [WINDOWS_DEPLOYMENT.md](WINDOWS_DEPLOYMENT.md),
+  [LAN_ACCESS.md](LAN_ACCESS.md), [TAILSCALE_SETUP.md](TAILSCALE_SETUP.md).

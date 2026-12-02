@@ -187,7 +187,8 @@
       "rateLimited": "Too many attempts. Wait a minute and try again.",
       "unavailable": "The account service did not respond. Check your connection and try again.",
       "notConfigured": "Accounts are not configured on this server."
-    }
+    },
+    "signOutUnsynced": "{count, plural, one {# change has} other {# changes have}} not reached your account yet. They stay on this device and are sent the next time you sign in here. Sign out anyway?"
   },
   "progress": {
     "save": {
@@ -729,6 +730,21 @@
       "not-found": "That item no longer exists. It may have been deleted on another device.",
       "conflict": "This was changed somewhere else in the meantime.",
       "device-error": "This browser refused to store the data (storage full or blocked). Nothing was saved."
+    },
+    "drafts": {
+      "draftBadge": "Draft",
+      "pendingBadge": "Not synced",
+      "conflictBadge": "Conflict",
+      "pendingOffline": "You are offline. Your changes are kept on this device and will be sent when the connection returns.",
+      "pendingOnline": "Your account has not confirmed this save yet. It is kept on this device and retried automatically.",
+      "retry": "Retry now",
+      "restored": "Restored unsaved changes from {time}. They are not saved yet.",
+      "discard": "Discard changes",
+      "discardConfirm": "Discard your unsaved changes? This cannot be undone.",
+      "conflictTitle": "This was changed somewhere else",
+      "conflictBody": "Another tab or device saved a newer version at {time}. Your changes are kept on this device but not saved. Choose which version to keep.",
+      "conflictLoad": "Use the saved version (discard mine)",
+      "conflictKeep": "Keep mine (replace the saved version)"
     }
   },
   "resources": {
@@ -783,7 +799,6 @@
     "subtitle": "Your own notes in Markdown, linked to lessons, with formulas, tags and export.",
     "signInTitle": "Sign in to use the notebook",
     "signInBody": "Notes are saved to your account so they follow you between laptop and phone.",
-    "discardConfirm": "You have unsaved changes in this note. Discard them?",
     "newNote": "New note",
     "exportAll": "Export",
     "search": "Search notes",
@@ -797,7 +812,6 @@
     "pickNote": "Choose a note, or start a new one.",
     "startHint": "Start your first note. The template gives you the seven questions an engineer asks about any component.",
     "saving": "Saving…",
-    "unsaved": "Unsaved changes",
     "savedCloud": "Saved to your account",
     "savedDevice": "Saved in this browser",
     "upToDate": "No changes",
@@ -808,10 +822,6 @@
     "delete": "Delete",
     "discard": "Discard",
     "save": "Save",
-    "conflictTitle": "This note was changed somewhere else",
-    "conflictBody": "Another tab or device saved a newer version at {time} (UTC). Your text has not been saved.",
-    "conflictLoad": "Load the saved version (discard mine)",
-    "conflictKeep": "Keep mine (replace the saved version)",
     "titleLabel": "Title",
     "lessonLabel": "Linked lesson",
     "noLesson": "None",
@@ -830,7 +840,10 @@
     "previewEmpty": "Nothing to preview yet.",
     "referencesTitle": "Bookmarked references",
     "referencesEmpty": "Bookmark resources in the library (or lessons) to link them from your notes.",
-    "insertLink": "Insert link"
+    "insertLink": "Insert link",
+    "untitled": "Untitled note",
+    "unsavedKept": "Unsaved changes (kept on this device)",
+    "confirmDiscard": "Discard this note"
   },
   "projects": {
     "title": "Projects",
@@ -845,7 +858,6 @@
     "signInTitle": "Sign in to work on projects",
     "signInBody": "Your task progress, work and reflection are saved to your account.",
     "saving": "Saving…",
-    "unsaved": "Unsaved changes",
     "savedCloud": "Saved to your account",
     "savedDevice": "Saved in this browser",
     "upToDate": "No changes",
@@ -881,7 +893,8 @@
       "beginning": "Beginning",
       "developing": "Developing",
       "proficient": "Proficient"
-    }
+    },
+    "unsavedKept": "Unsaved changes (kept on this device)"
   },
   "scheduler": {
     "title": "Study schedule",
@@ -922,5 +935,54 @@
     "addPlanned": "Add session",
     "resetPlan": "Default plan",
     "savePlan": "Save plan"
+  },
+  "sync": {
+    "pending": "{count, plural, one {# change not synced} other {# changes not synced}}",
+    "syncing": "Syncing…",
+    "hint": "These changes are kept on this device and retried automatically. Click to retry now.",
+    "offlineTitle": "You are offline.",
+    "offlineBody": "Pages you opened before still work, and your edits are kept on this device until the connection returns. The AI tutor, quizzes and external resources need a connection.",
+    "offlineLink": "What works offline"
+  },
+  "offline": {
+    "unsupported": "Offline saving works when the academy is opened over HTTPS (the Tailscale address) or on the laptop itself (localhost). This address is plain http, so the browser does not allow it.",
+    "saveTrack": "Save {count} pages for offline",
+    "refresh": "Update offline copy",
+    "saving": "Saving {done} of {total}…",
+    "partial": "{failed, plural, one {# page} other {# pages}} could not be saved. Check the connection and try again.",
+    "cachedCount": "{cached} of {total} available offline on this device.",
+    "available": "Available offline",
+    "pageTitle": "You are offline",
+    "pageBody": "This page has not been saved on this device, and the laptop running the academy cannot be reached right now.",
+    "worksTitle": "Works offline",
+    "works": {
+      "lessons": "Lessons and tracks you opened before, or saved with “Save for offline” on a track page.",
+      "simulators": "Simulators on pages you opened before (they run in the browser).",
+      "drafts": "Editing notes and projects: changes are kept on this device and synced later."
+    },
+    "needsTitle": "Needs a connection",
+    "needs": {
+      "tutor": "The AI tutor (it runs on the laptop).",
+      "quizzes": "Submitting quizzes (scores are calculated on the server).",
+      "resources": "External resources in the library.",
+      "sync": "Saving to your account. Nothing is shown as saved until the cloud confirms it."
+    },
+    "cachedTitle": "Available on this device",
+    "cachedEmpty": "No pages saved yet. Open lessons while online, or use “Save for offline” on a track page.",
+    "retry": "Try again"
+  },
+  "errors": {
+    "title": "This page could not be loaded",
+    "body": "Something went wrong while loading it. Your saved data is not affected. Try again, and if it keeps happening, check that the laptop and Supabase are reachable.",
+    "offlineBody": "You are offline and this page is not saved on this device. Reconnect and try again.",
+    "reference": "Reference: {id}",
+    "retry": "Try again",
+    "dashboard": "Go to the dashboard"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "This address does not match any page in the academy. The link may be old or mistyped.",
+    "dashboard": "Go to the dashboard",
+    "tracks": "Browse tracks"
   }
 }

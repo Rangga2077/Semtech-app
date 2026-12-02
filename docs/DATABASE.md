@@ -23,7 +23,8 @@ Seed: [`supabase/seed.sql`](../supabase/seed.sql), generated from the curriculum
    - Site URL: `http://localhost:3000`
    - Redirect URLs: add `http://localhost:3000/auth/callback`, plus the LAN and Tailscale
      addresses you open the app with, e.g. `http://192.168.68.53:3000/auth/callback` and
-     `http://<laptop>.<tailnet>.ts.net:3000/auth/callback`.
+     `http://<laptop>.<tailnet>.ts.net:3000/auth/callback`, and the Tailscale Serve address
+     `https://<laptop>.<tailnet>.ts.net/auth/callback` ([TAILSCALE_SETUP.md](TAILSCALE_SETUP.md)).
 5. Run `.\scripts\check-services.ps1`: "Supabase reachable" should be OK.
 
 The Supabase CLI works too (`supabase db push`, then run the seed), but is not required.
@@ -113,11 +114,14 @@ through the signed-in user's client, so RLS applies.
 | --- | --- | --- |
 | Notes | `notes` | `lesson_id` from the lesson slug. Saves use optimistic concurrency: the update matches the `updated_at` the editor started from; no match means a conflict, and the editor offers "load the saved version" or "keep mine". |
 | Bookmarks | `bookmarks` | `resource_id` (UUID v5 of the URL) or `lesson_id`. |
-| Project work | `project_submissions` | `submission_content` (Markdown), `completed_tasks`, `reflection`, `status` draft/submitted. Clients can never write `score`. |
+| Project work | `project_submissions` | `submission_content` (Markdown), `completed_tasks`, `reflection`, `status` draft/submitted. Clients can never write `score`. Saves carry the `updated_at` they started from, like notes; a different stored value is a conflict. |
 | Study log | `study_sessions` | `activity_type` in snake_case; last 120 days are loaded. |
 | Plan | `user_preferences` | `weekly_goal_minutes` and `weekly_plan` (null = default plan). |
 
 The seed publishes the six project briefs (tasks in `requirements`, rubric in `evaluation_rubric`) and the
 whole resource library (`resources` + `lesson_resources`). Demo mode keeps all of this in
 `localStorage` (`semtech:workspace:v1`); each write re-reads storage first, so two tabs also get conflict
-detection for notes.
+detection for notes and project work.
+
+Unsaved note and project edits are kept as drafts in `localStorage` (`semtech:drafts:v1`, separated per
+account) and retried until Supabase confirms: [PWA.md](PWA.md).
